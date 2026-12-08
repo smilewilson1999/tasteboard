@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Obsidian DevTool — Tasteboard</title>
-  <meta name="description" content="Review-ready design language board for a dense dark technical UI. Inspect tokens, type scale, states, and motion, then pin comments on any piece.">
+  <meta name="description" content="Visual, interactive design language board for a dense dark technical UI. Inspect drawn surfaces, bezier motion curves, spacing anatomy, and live states on artifact.cafe.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -54,22 +54,33 @@
     }
 
     .board {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 40px 24px 80px;
+      padding: 36px 24px 80px;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 28px;
     }
 
     .board-header {
       border: 1px solid var(--taste-line);
       background: var(--taste-surface);
       border-radius: var(--taste-radius-panel);
-      padding: 28px;
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
       gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
     }
 
     .header-top {
@@ -146,11 +157,6 @@
 
     .btn-primary:hover {
       background: #6c77de;
-      border-color: transparent;
-    }
-
-    .btn-primary:active {
-      background: #525dc2;
     }
 
     .btn-ghost {
@@ -161,7 +167,6 @@
 
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: transparent;
       color: var(--taste-ink);
     }
 
@@ -176,12 +181,12 @@
       grid-template-columns: 1fr;
       gap: 16px;
       border-top: 1px solid var(--taste-line);
-      padding-top: 20px;
+      padding-top: 18px;
     }
 
     @media (min-width: 800px) {
       .rules-grid {
-        grid-template-columns: 1.5fr 1fr;
+        grid-template-columns: 1.55fr 1fr;
         gap: 28px;
       }
     }
@@ -260,6 +265,7 @@
       font-weight: 500;
       color: var(--taste-ink);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
@@ -271,7 +277,7 @@
     }
 
     .piece-body {
-      padding: 24px 20px;
+      padding: 22px 20px;
     }
 
     .two-col {
@@ -286,136 +292,130 @@
       }
     }
 
-    .palette-strip {
-      display: flex;
-      height: 52px;
-      border-radius: var(--taste-radius-control);
+    .sig-stage {
+      position: relative;
+      border-radius: var(--taste-radius-panel);
+      border: 1px solid var(--taste-line);
+      background:
+        radial-gradient(600px 260px at 50% -10%, rgba(94, 106, 210, 0.22), transparent 68%),
+        linear-gradient(180deg, #0e0e11 0%, #0b0b0c 100%);
+      padding: 24px 20px;
       overflow: hidden;
-      border: 1px solid var(--taste-line);
-      margin-bottom: 18px;
     }
 
-    .swatch-grid {
+    .app-frame {
+      border: 1px solid var(--taste-line-strong);
+      border-radius: var(--taste-radius-panel);
+      background: #0d0d0f;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .app-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.28) 50%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .frame-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--taste-line);
+      background: #111114;
+      gap: 12px;
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chrome-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .frame-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: 1fr;
     }
 
-    .swatch-item {
-      border: 1px solid var(--taste-line);
-      background: var(--taste-ground);
-      border-radius: var(--taste-radius-control);
-      padding: 12px;
+    @media (min-width: 780px) {
+      .frame-grid {
+        grid-template-columns: 190px 1fr;
+      }
+    }
+
+    .frame-sidebar {
+      border-bottom: 1px solid var(--taste-line);
+      padding: 14px;
+      background: #0f0f12;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
-      font: inherit;
-      transition: border-color var(--taste-dur) var(--taste-ease);
     }
 
-    .swatch-item:hover {
-      border-color: var(--taste-line-strong);
+    @media (min-width: 780px) {
+      .frame-sidebar {
+        border-bottom: none;
+        border-right: 1px solid var(--taste-line);
+      }
     }
 
-    .swatch-chip {
-      height: 28px;
-      border-radius: 4px;
-      border: 1px solid var(--taste-line);
-    }
-
-    .swatch-name {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--taste-ink);
-    }
-
-    .swatch-meta {
-      font-family: var(--taste-mono);
-      font-size: 12px;
-      color: var(--taste-ink-muted);
+    .nav-item {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--taste-ink-soft);
     }
 
-    .font-card {
-      border: 1px solid var(--taste-line);
-      background: var(--taste-ground);
-      border-radius: var(--taste-radius-control);
-      padding: 20px;
+    .nav-item.is-active {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--taste-ink);
+      font-weight: 500;
+    }
+
+    .frame-main {
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .font-aa {
-      font-size: 48px;
-      line-height: 1;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--taste-ink);
-    }
-
-    .font-glyphs {
-      font-size: 14px;
-      color: var(--taste-ink-soft);
-      word-break: break-word;
-      margin: 0;
-    }
-
-    .weight-rows {
-      border-top: 1px solid var(--taste-line);
-      padding-top: 12px;
+    .spark-panel {
+      border: 1px solid var(--taste-line);
+      border-radius: 8px;
+      background: #111114;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--taste-ink-soft);
+      gap: 10px;
     }
 
-    .weight-row {
+    .spark-head {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-    }
-
-    .scale-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .scale-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 16px 0;
-      border-top: 1px solid var(--taste-line);
-    }
-
-    .scale-row:first-child {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .scale-row:last-child {
-      padding-bottom: 0;
-    }
-
-    .scale-spec {
-      font-family: var(--taste-mono);
-      font-size: 12px;
-      color: var(--taste-ink-muted);
+      flex-wrap: wrap;
     }
 
     .cmd-shell {
-      max-width: 680px;
-      margin: 0 auto;
       border: 1px solid var(--taste-line-strong);
-      background: var(--taste-ground);
-      border-radius: var(--taste-radius-panel);
+      background: #121216;
+      border-radius: 8px;
       overflow: hidden;
     }
 
@@ -423,7 +423,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--taste-line);
     }
 
@@ -433,7 +433,7 @@
       border: none;
       color: var(--taste-ink);
       font-family: var(--taste-sans);
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
       min-width: 0;
     }
@@ -468,13 +468,13 @@
       background: transparent;
       color: var(--taste-ink);
       font-family: var(--taste-sans);
-      font-size: 14px;
-      padding: 10px 12px;
-      border-radius: var(--taste-radius-control);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
       transition: background var(--taste-dur) var(--taste-ease);
@@ -531,24 +531,151 @@
       color: var(--taste-warn);
     }
 
-    .cmd-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 16px;
-      border-top: 1px solid var(--taste-line);
-      font-size: 12px;
-      color: var(--taste-ink-muted);
+    .palette-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
-    .comp-block {
+    @media (min-width: 820px) {
+      .palette-layout {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    .palette-strip {
+      display: flex;
+      height: 54px;
+      border-radius: var(--taste-radius-control);
+      overflow: hidden;
+      border: 1px solid var(--taste-line);
+      margin-bottom: 14px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .swatch-item {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      transition: border-color var(--taste-dur) var(--taste-ease);
+    }
+
+    .swatch-item:hover {
+      border-color: var(--taste-line-strong);
+    }
+
+    .swatch-chip {
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid var(--taste-line);
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--taste-ink);
+    }
+
+    .swatch-meta {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .svg-box {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .font-card {
       border: 1px solid var(--taste-line);
       background: var(--taste-ground);
       border-radius: var(--taste-radius-control);
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .font-aa {
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--taste-ink);
+    }
+
+    .font-glyphs {
+      font-size: 13px;
+      color: var(--taste-ink-soft);
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .weight-rows {
+      border-top: 1px solid var(--taste-line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--taste-ink-soft);
+    }
+
+    .weight-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scale-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scale-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 14px 0;
+      border-top: 1px solid var(--taste-line);
+    }
+
+    .scale-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .scale-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .scale-spec {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
     }
 
     .comp-row {
@@ -585,50 +712,29 @@
       color: var(--taste-ink);
     }
 
-    .depth-tiles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .depth-tile {
-      padding: 14px 12px;
-      border: 1px solid var(--taste-line);
-      font-family: var(--taste-mono);
-      font-size: 12px;
-      color: var(--taste-ink-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .motion-stage {
+    .motion-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
     }
 
     @media (min-width: 720px) {
-      .motion-stage {
-        grid-template-columns: 1fr 1fr;
+      .motion-grid {
+        grid-template-columns: 200px 1fr;
       }
     }
 
-    .motion-box {
-      border: 1px solid var(--taste-line);
-      background: var(--taste-ground);
-      border-radius: var(--taste-radius-control);
-      padding: 20px;
+    .motion-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .motion-track {
-      height: 56px;
+      height: 54px;
       border: 1px solid var(--taste-line);
       border-radius: var(--taste-radius-control);
-      background: var(--taste-surface);
+      background: var(--taste-ground);
       display: flex;
       align-items: center;
       padding: 0 14px;
@@ -656,8 +762,13 @@
       animation: microLift 2.8s var(--taste-ease) infinite;
     }
 
+    .curve-dot {
+      animation: bezierDot 2.8s var(--taste-ease) infinite;
+    }
+
     .is-paused .motion-chip,
-    .is-paused .motion-lift {
+    .is-paused .motion-lift,
+    .is-paused .curve-dot {
       animation-play-state: paused;
     }
 
@@ -685,9 +796,22 @@
       }
     }
 
+    @keyframes bezierDot {
+      0%, 20% {
+        transform: translate(0px, 0px);
+      }
+      55%, 80% {
+        transform: translate(116px, -116px);
+      }
+      100% {
+        transform: translate(0px, 0px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .motion-chip,
-      .motion-lift {
+      .motion-lift,
+      .curve-dot {
         animation: none;
         transform: none;
         opacity: 1;
@@ -695,9 +819,10 @@
     }
 
     .app-card {
-      max-width: 580px;
       border: 1px solid var(--taste-line-strong);
-      background: var(--taste-ground);
+      background:
+        radial-gradient(360px 140px at 90% 0%, rgba(94, 106, 210, 0.14), transparent 70%),
+        var(--taste-ground);
       border-radius: var(--taste-radius-panel);
       padding: 20px;
       display: flex;
@@ -770,9 +895,9 @@
     <header id="board-header" class="board-header" data-ac-part="header" data-ac-label="Header and Design Rules">
       <div class="header-top">
         <div>
-          <p class="eyebrow">Tasteboard · Design Spec for Review</p>
+          <p class="eyebrow">Tasteboard · Visual Design Spec for Review</p>
           <h1>Obsidian DevTool</h1>
-          <p class="feels">Dense and technical; near-black ground, crisp 1px hairlines, restrained indigo accent, motion you barely notice.</p>
+          <p class="feels">Dense and technical; near-black ground, top-edge specular hairlines, restrained indigo light, and 120ms motion you barely notice.</p>
         </div>
         <div class="header-actions">
           <button id="btn-copy-css" type="button" class="btn btn-primary">Copy :root CSS</button>
@@ -786,15 +911,15 @@
           <ul class="rules-list">
             <li>Ink #ededed / #a1a1aa / #8e8e98 on #0b0b0c ground; panels #121214; never pure #ffffff body text</li>
             <li>Headings weight 500 at -0.025em tracking; body 15/24 weight 400; never weights above 500</li>
-            <li>Hairlines 1px white at 9% alpha (18% on focus/interactive), never opaque grey borders</li>
-            <li>Radius 6px on controls and inputs, 10px on panels and shells; zero drop shadows on dark</li>
+            <li>Hairlines 1px white at 9% alpha (18% interactive) + subtle top-edge specular gradient on hero shells</li>
+            <li>Radius 6px on controls, 10px on panels; zero drop shadows on dark surfaces</li>
             <li>Hover transitions 120ms cubic-bezier(0.16,1,0.3,1), color-only; max vertical shift 3px</li>
           </ul>
         </div>
         <div id="rules-guardrails" class="meta-kv" data-ac-part="header/guardrails" data-ac-label="Swaps and Avoid">
           <div>
             <p class="rule-label">Font Swaps</p>
-            <div><strong>Inter</strong> (UI &amp; display) + <strong>JetBrains Mono</strong> (IDs, specs, keycaps)</div>
+            <div><strong>Inter</strong> (UI &amp; display) + <strong>JetBrains Mono</strong> (IDs, metrics, keycaps)</div>
           </div>
           <div>
             <p class="rule-label">Avoid</p>
@@ -804,48 +929,225 @@
       </div>
     </header>
 
-    <section id="piece-palette" class="piece" data-ac-part="palette" data-ac-label="Palette and Color Share">
+    <section id="piece-signature" class="piece" data-ac-part="signature" data-ac-label="Signature — Drawn App Frame and Command Triage">
       <div class="piece-bar">
-        <h2 class="piece-title">Palette <span class="piece-tag">proportional surface share · click any swatch to copy</span></h2>
-        <span class="piece-tag">AA ≥ 4.5:1 verified</span>
+        <h2 class="piece-title">Signature · Dark desktop shell, specular hairline &amp; live triage <span class="piece-tag">drawn in HTML/CSS/SVG · try filtering</span></h2>
+        <span class="piece-tag">ambient light + 1px top highlight</span>
       </div>
       <div class="piece-body">
-        <div class="palette-strip" role="img" aria-label="Color share strip: 56% ground, 24% surface, 10% elevated, 6% ink, 4% accent">
-          <div style="width:56%;background:#0b0b0c"></div>
-          <div style="width:24%;background:#121214"></div>
-          <div style="width:10%;background:#19191d"></div>
-          <div style="width:6%;background:#ededed"></div>
-          <div style="width:4%;background:#5e6ad2"></div>
-        </div>
-        <div class="swatch-grid">
-          <button id="swatch-ground" type="button" class="swatch-item" data-copy="#0b0b0c" data-ac-part="palette/ground" data-ac-label="Ground #0b0b0c">
-            <span class="swatch-chip" style="background:#0b0b0c"></span>
-            <span class="swatch-name">Ground</span>
-            <span class="swatch-meta"><span>#0b0b0c</span><span>56%</span></span>
-          </button>
-          <button id="swatch-surface" type="button" class="swatch-item" data-copy="#121214" data-ac-part="palette/surface" data-ac-label="Surface #121214">
-            <span class="swatch-chip" style="background:#121214"></span>
-            <span class="swatch-name">Panel Surface</span>
-            <span class="swatch-meta"><span>#121214</span><span>24%</span></span>
-          </button>
-          <button id="swatch-elevated" type="button" class="swatch-item" data-copy="#19191d" data-ac-part="palette/elevated" data-ac-label="Elevated #19191d">
-            <span class="swatch-chip" style="background:#19191d"></span>
-            <span class="swatch-name">Control Fill</span>
-            <span class="swatch-meta"><span>#19191d</span><span>10%</span></span>
-          </button>
-          <button id="swatch-ink" type="button" class="swatch-item" data-copy="#ededed" data-ac-part="palette/ink" data-ac-label="Primary Ink #ededed">
-            <span class="swatch-chip" style="background:#ededed"></span>
-            <span class="swatch-name">Primary Ink</span>
-            <span class="swatch-meta"><span>#ededed</span><span>17.5:1</span></span>
-          </button>
-          <button id="swatch-accent" type="button" class="swatch-item" data-copy="#5e6ad2" data-ac-part="palette/accent" data-ac-label="Accent #5e6ad2">
-            <span class="swatch-chip" style="background:#5e6ad2"></span>
-            <span class="swatch-name">Indigo Accent</span>
-            <span class="swatch-meta"><span>#5e6ad2</span><span>4%</span></span>
-          </button>
+        <div class="sig-stage">
+          <div class="app-frame">
+            <div class="frame-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="piece-tag" style="margin-left:8px;">cadence / release-18</span>
+              </div>
+              <span class="pill pill-ok">14/14 passing</span>
+            </div>
+
+            <div class="frame-grid">
+              <aside class="frame-sidebar" aria-label="Sample workspace navigation">
+                <div class="nav-item is-active"><span>Triage</span><span class="piece-tag">4</span></div>
+                <div class="nav-item"><span>Cycles</span><span class="piece-tag">18</span></div>
+                <div class="nav-item"><span>Deployments</span><span class="piece-tag">2</span></div>
+                <div class="nav-item"><span>Latency</span><span class="piece-tag">42ms</span></div>
+              </aside>
+
+              <div class="frame-main">
+                <div class="spark-panel" data-ac-part="signature/telemetry" data-ac-label="Telemetry Sparkline Visual">
+                  <div class="spark-head">
+                    <div>
+                      <span class="piece-tag">P95 EDGE LATENCY · 24H</span>
+                      <div style="font-size:20px;font-weight:500;letter-spacing:-0.02em;margin-top:2px;">42 ms <span class="piece-tag" style="color:var(--taste-ok);margin-left:6px;">-18%</span></div>
+                    </div>
+                    <span class="piece-tag">us-east-1 · 99.98%</span>
+                  </div>
+                  <svg viewBox="0 0 540 96" class="spark-svg" style="width:100%;height:auto;display:block;" role="img" aria-label="24-hour latency line chart trending down from 58ms to 42ms">
+                    <defs>
+                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#5e6ad2" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#5e6ad2" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="20" x2="540" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                    <line x1="0" y1="50" x2="540" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                    <line x1="0" y1="80" x2="540" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                    <path d="M0 32 L45 28 L90 36 L135 24 L180 38 L225 44 L270 39 L315 52 L360 48 L405 58 L450 61 L495 57 L540 66 L540 96 L0 96 Z" fill="url(#sparkFill)"/>
+                    <path d="M0 32 L45 28 L90 36 L135 24 L180 38 L225 44 L270 39 L315 52 L360 48 L405 58 L450 61 L495 57 L540 66" fill="none" stroke="#99a2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="540" cy="66" r="4" fill="#99a2ff"/>
+                    <text x="6" y="16" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="10">60ms</text>
+                    <text x="6" y="76" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="10">40ms</text>
+                    <text x="502" y="88" fill="#99a2ff" font-family="JetBrains Mono, monospace" font-size="10">42ms</text>
+                  </svg>
+                </div>
+
+                <div class="cmd-shell" data-ac-part="signature/command-palette" data-ac-label="Interactive Command Palette">
+                  <div class="cmd-input-row">
+                    <label for="cmd-filter" class="piece-tag" style="color:var(--taste-accent-ink)">&gt;</label>
+                    <input id="cmd-filter" class="cmd-input" type="text" placeholder="Filter issues or jump to command…" autocomplete="off">
+                    <kbd class="kbd">⌘K</kbd>
+                  </div>
+                  <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Sample issues">
+                    <li>
+                      <button type="button" class="cmd-item" role="option" aria-selected="true" data-search="sync edge cache invalidation">
+                        <span class="cmd-left"><span class="cmd-id">ENG-412</span><span class="cmd-title">Sync edge cache invalidation on publish</span></span>
+                        <span class="pill pill-accent">In Progress</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="inline html border currentcolor">
+                        <span class="cmd-left"><span class="cmd-id">ENG-418</span><span class="cmd-title">Use currentColor hairline on inline editor</span></span>
+                        <span class="pill pill-ok">Ready</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="audit contrast dark mode">
+                        <span class="cmd-left"><span class="cmd-id">ENG-421</span><span class="cmd-title">Audit AA contrast across muted captions</span></span>
+                        <span class="pill pill-warn">Review</span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <section id="piece-palette" class="piece" data-ac-part="palette" data-ac-label="Palette and Luminance Ladder">
+      <div class="piece-bar">
+        <h2 class="piece-title">Palette <span class="piece-tag">proportional share + perceptual lightness ramp</span></h2>
+        <span class="piece-tag">click any swatch to copy</span>
+      </div>
+      <div class="piece-body">
+        <div class="palette-layout">
+          <div>
+            <div class="palette-strip" role="img" aria-label="Color share strip: 56% ground, 24% surface, 10% elevated, 6% ink, 4% accent">
+              <div style="width:56%;background:#0b0b0c"></div>
+              <div style="width:24%;background:#121214"></div>
+              <div style="width:10%;background:#19191d"></div>
+              <div style="width:6%;background:#ededed"></div>
+              <div style="width:4%;background:#5e6ad2"></div>
+            </div>
+            <div class="swatch-grid">
+              <button id="swatch-ground" type="button" class="swatch-item" data-copy="#0b0b0c" data-ac-part="palette/ground" data-ac-label="Ground #0b0b0c">
+                <span class="swatch-chip" style="background:#0b0b0c"></span>
+                <span class="swatch-name">Ground</span>
+                <span class="swatch-meta"><span>#0b0b0c</span><span>56%</span></span>
+              </button>
+              <button id="swatch-surface" type="button" class="swatch-item" data-copy="#121214" data-ac-part="palette/surface" data-ac-label="Surface #121214">
+                <span class="swatch-chip" style="background:#121214"></span>
+                <span class="swatch-name">Panel</span>
+                <span class="swatch-meta"><span>#121214</span><span>24%</span></span>
+              </button>
+              <button id="swatch-elevated" type="button" class="swatch-item" data-copy="#19191d" data-ac-part="palette/elevated" data-ac-label="Elevated #19191d">
+                <span class="swatch-chip" style="background:#19191d"></span>
+                <span class="swatch-name">Control</span>
+                <span class="swatch-meta"><span>#19191d</span><span>10%</span></span>
+              </button>
+              <button id="swatch-ink" type="button" class="swatch-item" data-copy="#ededed" data-ac-part="palette/ink" data-ac-label="Primary Ink #ededed">
+                <span class="swatch-chip" style="background:#ededed"></span>
+                <span class="swatch-name">Ink</span>
+                <span class="swatch-meta"><span>#ededed</span><span>17.5:1</span></span>
+              </button>
+              <button id="swatch-accent" type="button" class="swatch-item" data-copy="#5e6ad2" data-ac-part="palette/accent" data-ac-label="Accent #5e6ad2">
+                <span class="swatch-chip" style="background:#5e6ad2"></span>
+                <span class="swatch-name">Accent</span>
+                <span class="swatch-meta"><span>#5e6ad2</span><span>4%</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="svg-box" data-ac-part="palette/luminance" data-ac-label="Luminance Step Diagram">
+            <span class="rule-label" style="margin:0">Luminance Ladder (L*)</span>
+            <svg viewBox="0 0 320 132" style="width:100%;height:auto;display:block;" role="img" aria-label="Perceptual lightness curve from ground L4 to primary ink L93">
+              <line x1="20" y1="110" x2="300" y2="110" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <line x1="20" y1="62" x2="300" y2="62" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="20" y1="18" x2="300" y2="18" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <path d="M36 106 L96 102 L156 96 L216 58 L280 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+              <circle cx="36" cy="106" r="5" fill="#0b0b0c" stroke="#8e8e98" stroke-width="1.5"/>
+              <circle cx="96" cy="102" r="5" fill="#121214" stroke="#8e8e98" stroke-width="1.5"/>
+              <circle cx="156" cy="96" r="5" fill="#19191d" stroke="#a1a1aa" stroke-width="1.5"/>
+              <circle cx="216" cy="58" r="5" fill="#5e6ad2" stroke="#99a2ff" stroke-width="1.5"/>
+              <circle cx="280" cy="22" r="5" fill="#ededed" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="24" y="126" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="9">L4</text>
+              <text x="84" y="126" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="9">L8</text>
+              <text x="142" y="126" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="9">L12</text>
+              <text x="200" y="126" fill="#99a2ff" font-family="JetBrains Mono, monospace" font-size="9">L48</text>
+              <text x="266" y="126" fill="#ededed" font-family="JetBrains Mono, monospace" font-size="9">L93</text>
+            </svg>
+            <span class="piece-tag">3 tight dark steps (L4–L12), wide jump to ink</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="piece-layout" class="piece" data-ac-part="layout" data-ac-label="Layout Proportion Redline">
+        <div class="piece-bar">
+          <h2 class="piece-title">Layout · Proportions &amp; rhythm <span class="piece-tag">drawn redline spec</span></h2>
+        </div>
+        <div class="piece-body">
+          <div class="svg-box">
+            <svg viewBox="0 0 460 220" style="width:100%;height:auto;display:block;" role="img" aria-label="Layout proportion diagram: 20% sidebar, 80% main column, 1px hairlines, 3x section gap">
+              <rect x="16" y="28" width="428" height="168" rx="10" fill="#121214" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <rect x="16" y="28" width="86" height="168" rx="10" fill="#0f0f12" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <line x1="102" y1="28" x2="102" y2="196" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <rect x="28" y="48" width="62" height="12" rx="4" fill="rgba(94,106,210,0.28)"/>
+              <rect x="28" y="68" width="52" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
+              <rect x="28" y="84" width="46" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
+              <rect x="122" y="48" width="302" height="52" rx="6" fill="#19191d" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <rect x="122" y="124" width="144" height="52" rx="6" fill="#19191d" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <rect x="280" y="124" width="144" height="52" rx="6" fill="#19191d" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+              <line x1="16" y1="16" x2="102" y2="16" stroke="#99a2ff" stroke-width="1"/>
+              <text x="44" y="12" fill="#99a2ff" font-family="JetBrains Mono, monospace" font-size="10">20%</text>
+              <line x1="102" y1="16" x2="444" y2="16" stroke="#8e8e98" stroke-width="1"/>
+              <text x="256" y="12" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">80% content</text>
+              <line x1="273" y1="100" x2="273" y2="124" stroke="#4ade80" stroke-width="1.5"/>
+              <text x="282" y="116" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10">24px (3× inner)</text>
+              <text x="122" y="212" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="10">1px hairline · 10px shell · 6px controls</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="piece-surfaces" class="piece" data-ac-part="components/surfaces" data-ac-label="Corner and Specular Hairline Anatomy">
+        <div class="piece-bar">
+          <h2 class="piece-title">Surfaces · Corner radius &amp; hairline anatomy <span class="piece-tag">zero drop shadows</span></h2>
+        </div>
+        <div class="piece-body">
+          <div class="svg-box">
+            <svg viewBox="0 0 460 220" style="width:100%;height:auto;display:block;" role="img" aria-label="Corner radius comparison: 6px control corner vs 10px panel corner with 1px top specular highlight">
+              <defs>
+                <linearGradient id="topSpec" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.04"/>
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+              <rect x="24" y="34" width="184" height="148" rx="10" fill="#121214" stroke="rgba(255,255,255,0.09)"/>
+              <path d="M56 146 L56 84 Q56 66 74 66 L176 66" fill="#19191d" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+              <circle cx="74" cy="84" r="18" fill="none" stroke="#99a2ff" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="74" y1="84" x2="56" y2="84" stroke="#99a2ff" stroke-width="1"/>
+              <text x="42" y="54" fill="#ededed" font-family="JetBrains Mono, monospace" font-size="11">r = 6px · Controls</text>
+              <text x="82" y="106" fill="#99a2ff" font-family="JetBrains Mono, monospace" font-size="10">1px @ 18% α</text>
+
+              <rect x="234" y="34" width="202" height="148" rx="10" fill="#121214" stroke="rgba(255,255,255,0.09)"/>
+              <path d="M266 146 L266 96 Q266 66 296 66 L406 66" fill="#141418" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+              <line x1="296" y1="66" x2="406" y2="66" stroke="url(#topSpec)" stroke-width="2.5"/>
+              <circle cx="296" cy="96" r="30" fill="none" stroke="#4ade80" stroke-dasharray="3 3" stroke-width="1"/>
+              <text x="252" y="54" fill="#ededed" font-family="JetBrains Mono, monospace" font-size="11">r = 10px · Panels</text>
+              <text x="304" y="100" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="10">top specular</text>
+
+              <text x="24" y="206" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="10">Depth via surface luminance + crisp 1px edge, never blur shadows</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <div class="two-col">
       <section id="piece-fonts" class="piece" data-ac-part="fonts" data-ac-label="Fonts Specimen">
@@ -858,7 +1160,7 @@
             <p class="font-glyphs" style="font-family:var(--taste-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
             <div class="weight-rows">
               <div class="weight-row"><span style="font-weight:500;color:var(--taste-ink)">Inter 500 — Medium</span><span>Headings, buttons, active tabs</span></div>
-              <div class="weight-row"><span style="font-weight:400;color:var(--taste-ink)">Inter 400 — Regular</span><span>Body prose, list rows, descriptions</span></div>
+              <div class="weight-row"><span style="font-weight:400;color:var(--taste-ink)">Inter 400 — Regular</span><span>Body prose, list rows</span></div>
             </div>
           </div>
           <div id="font-mono" class="font-card" data-ac-part="fonts/mono" data-ac-label="JetBrains Mono">
@@ -898,132 +1200,63 @@
       </section>
     </div>
 
-    <section id="piece-signature" class="piece" data-ac-part="signature" data-ac-label="Signature — Command Palette">
-      <div class="piece-bar">
-        <h2 class="piece-title">Signature · Command palette &amp; issue triage <span class="piece-tag">live interactive filter</span></h2>
-        <span class="piece-tag">try typing "sync" or clicking a row</span>
-      </div>
-      <div class="piece-body">
-        <div class="cmd-shell">
-          <div class="cmd-input-row">
-            <label for="cmd-filter" class="piece-tag" style="color:var(--taste-accent-ink)">&gt;</label>
-            <input id="cmd-filter" class="cmd-input" type="text" placeholder="Filter issues or jump to command…" autocomplete="off">
-            <kbd class="kbd">⌘K</kbd>
-          </div>
-          <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Sample issues">
-            <li>
-              <button type="button" class="cmd-item" role="option" aria-selected="true" data-search="sync edge cache invalidation">
-                <span class="cmd-left"><span class="cmd-id">ENG-412</span><span class="cmd-title">Sync edge cache invalidation on publish</span></span>
-                <span class="pill pill-accent">In Progress</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="inline html border currentcolor">
-                <span class="cmd-left"><span class="cmd-id">ENG-418</span><span class="cmd-title">Use currentColor hairline on inline editor</span></span>
-                <span class="pill pill-ok">Ready</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="audit contrast dark mode">
-                <span class="cmd-left"><span class="cmd-id">ENG-421</span><span class="cmd-title">Audit AA contrast across muted captions</span></span>
-                <span class="pill pill-warn">Review</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="export root css tokens">
-                <span class="cmd-left"><span class="cmd-id">ENG-425</span><span class="cmd-title">Export approved :root tokens to DESIGN.md</span></span>
-                <span class="pill">Backlog</span>
-              </button>
-            </li>
-          </ul>
-          <div class="cmd-foot">
-            <span id="cmd-status">Selected: ENG-412</span>
-            <span>↑↓ Navigate · Enter Select</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="piece-components" class="piece" data-ac-part="components" data-ac-label="Components and Depth">
-      <div class="piece-bar">
-        <h2 class="piece-title">Components · States, controls &amp; radii <span class="piece-tag">real :hover, :active, :focus-visible</span></h2>
-      </div>
-      <div class="piece-body two-col">
-        <div id="comp-buttons" class="comp-block" data-ac-part="components/buttons" data-ac-label="Buttons and Controls">
-          <p class="rule-label" style="margin:0">Buttons &amp; Segmented Control</p>
-          <div class="comp-row">
-            <button id="demo-btn-primary" type="button" class="btn btn-primary">Deploy v2.4</button>
-            <button id="demo-btn-secondary" type="button" class="btn">Preview diff</button>
-            <button id="demo-btn-ghost" type="button" class="btn btn-ghost">Dismiss</button>
-            <button id="demo-btn-disabled" type="button" class="btn" disabled>Locked</button>
-          </div>
-          <div class="comp-row">
-            <div class="segmented" role="group" aria-label="View density">
-              <button type="button" aria-pressed="true">Compact</button>
-              <button type="button" aria-pressed="false">Default</button>
-              <button type="button" aria-pressed="false">Spacious</button>
-            </div>
-            <span class="pill pill-ok">Live</span>
-            <span class="pill pill-warn">Pending</span>
-          </div>
-        </div>
-
-        <div id="comp-surfaces" class="comp-block" data-ac-part="components/surfaces" data-ac-label="Radii and Hairline Depth">
-          <p class="rule-label" style="margin:0">Corners &amp; Surface Hierarchy (Zero Shadow)</p>
-          <div class="depth-tiles">
-            <div class="depth-tile" style="background:var(--taste-ground);border-radius:6px;">
-              <strong style="color:var(--taste-ink)">6px</strong>
-              <span>Controls</span>
-            </div>
-            <div class="depth-tile" style="background:var(--taste-surface);border-radius:10px;">
-              <strong style="color:var(--taste-ink)">10px</strong>
-              <span>Panels</span>
-            </div>
-            <div class="depth-tile" style="background:var(--taste-elevated);border-color:var(--taste-line-strong);border-radius:10px;">
-              <strong style="color:var(--taste-ink)">18% α</strong>
-              <span>Active edge</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <div class="two-col">
-      <section id="piece-motion" class="piece" data-ac-part="motion" data-ac-label="Motion Timing">
+      <section id="piece-motion" class="piece" data-ac-part="motion" data-ac-label="Motion Curve and Timing">
         <div class="piece-bar">
-          <h2 class="piece-title">Motion · Restrained transitions <span class="piece-tag">120ms · max 3px</span></h2>
+          <h2 class="piece-title">Motion · Easing curve &amp; timing <span class="piece-tag">120ms · cubic-bezier(0.16, 1, 0.3, 1)</span></h2>
           <button id="btn-toggle-motion" type="button" class="btn" style="padding:5px 10px;font-size:12px;">Pause</button>
         </div>
         <div class="piece-body">
-          <div id="motion-stage" class="motion-stage">
-            <div class="motion-box">
+          <div id="motion-stage" class="motion-grid">
+            <div class="svg-box" style="padding:12px;">
+              <svg viewBox="0 0 160 160" style="width:100%;height:auto;display:block;" role="img" aria-label="Cubic bezier easing curve (0.16, 1, 0.3, 1) with fast initial acceleration and calm settle">
+                <rect x="22" y="22" width="116" height="116" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <line x1="22" y1="138" x2="138" y2="22" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="22" y1="138" x2="40.5" y2="22" stroke="rgba(153,162,255,0.45)" stroke-width="1"/>
+                <line x1="138" y1="22" x2="56.8" y2="22" stroke="rgba(153,162,255,0.45)" stroke-width="1"/>
+                <circle cx="40.5" cy="22" r="3" fill="#99a2ff"/>
+                <circle cx="56.8" cy="22" r="3" fill="#99a2ff"/>
+                <path d="M22 138 C 40.5 22, 56.8 22, 138 22" fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round"/>
+                <circle class="curve-dot" cx="22" cy="138" r="4.5" fill="#4ade80"/>
+                <text x="22" y="153" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="9">0ms</text>
+                <text x="112" y="153" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="9">120ms</text>
+              </svg>
+            </div>
+            <div class="motion-stack">
               <div class="motion-track">
                 <span class="piece-tag">Color-only hover</span>
                 <span class="motion-chip">Inspect</span>
               </div>
-              <span class="piece-tag">120ms ease-out · border + ink only</span>
-            </div>
-            <div class="motion-box">
               <div class="motion-track">
-                <span class="piece-tag">Micro-lift focus</span>
+                <span class="piece-tag">Micro-lift (3px)</span>
                 <span class="motion-lift">Ready</span>
               </div>
-              <span class="piece-tag">translateY(-3px) · respects reduced-motion</span>
+              <span class="piece-tag">Fast snap-in, zero bounce, respects prefers-reduced-motion</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="piece-application" class="piece" data-ac-part="application" data-ac-label="Application — Deploy Approval Card">
+      <section id="piece-components" class="piece" data-ac-part="components" data-ac-label="Interactive Controls and Application">
         <div class="piece-bar">
-          <h2 class="piece-title">Application · New component from rules <span class="piece-tag">proves taste generalizes</span></h2>
+          <h2 class="piece-title">Components &amp; Application <span class="piece-tag">real states + new deploy gate card</span></h2>
         </div>
-        <div class="piece-body">
-          <article id="app-deploy-card" class="app-card">
+        <div class="piece-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div id="comp-buttons" class="comp-row" data-ac-part="components/buttons" data-ac-label="Buttons and Segmented Control">
+            <button type="button" class="btn btn-primary">Deploy v2.4</button>
+            <button type="button" class="btn">Preview diff</button>
+            <button type="button" class="btn btn-ghost">Dismiss</button>
+            <div class="segmented" role="group" aria-label="View density">
+              <button type="button" aria-pressed="true">Compact</button>
+              <button type="button" aria-pressed="false">Default</button>
+            </div>
+          </div>
+
+          <article id="app-deploy-card" class="app-card" data-ac-part="application" data-ac-label="Application — Deploy Approval Card">
             <div class="app-top">
               <div>
-                <p class="eyebrow" style="margin-bottom:4px;">Production Gate · us-east-1</p>
-                <div style="font-size:17px;font-weight:500;letter-spacing:-0.015em;">Release v2.4.18 awaiting sign-off</div>
+                <p class="eyebrow" style="margin-bottom:4px;">Application · Production Gate</p>
+                <div style="font-size:16px;font-weight:500;letter-spacing:-0.015em;">Release v2.4.18 awaiting sign-off</div>
               </div>
               <span id="deploy-badge" class="pill pill-warn">Awaiting</span>
             </div>
@@ -1043,9 +1276,7 @@
             </div>
             <div class="app-foot">
               <span class="piece-tag">commit 9f3a1c2 · 2m ago</span>
-              <div class="comp-row">
-                <button id="btn-app-approve" type="button" class="btn btn-primary">Approve deploy</button>
-              </div>
+              <button id="btn-app-approve" type="button" class="btn btn-primary">Approve deploy</button>
             </div>
           </article>
         </div>
@@ -1076,13 +1307,13 @@
 
     const DESIGN_MD = `# Obsidian DevTool — Design Language
 
-Feels: Dense and technical; near-black ground, crisp 1px hairlines, restrained indigo accent, motion you barely notice.
+Feels: Dense and technical; near-black ground, top-edge specular hairlines, restrained indigo light, and 120ms motion you barely notice.
 
 ## Rules
 - Ink #ededed / #a1a1aa / #8e8e98 on #0b0b0c ground; panels #121214; never pure #ffffff body text
 - Headings weight 500 at -0.025em tracking; body 15/24 weight 400; never weights above 500
-- Hairlines 1px white at 9% alpha (18% on focus/interactive), never opaque grey borders
-- Radius 6px on controls and inputs, 10px on panels and shells; zero drop shadows on dark
+- Hairlines 1px white at 9% alpha (18% interactive) + subtle top-edge specular gradient on hero shells
+- Radius 6px on controls, 10px on panels; zero drop shadows on dark surfaces
 - Hover transitions 120ms cubic-bezier(0.16,1,0.3,1), color-only; max vertical shift 3px
 
 ## Avoid
@@ -1118,7 +1349,6 @@ Feels: Dense and technical; near-black ground, crisp 1px hairlines, restrained i
 
     const filterInput = document.getElementById("cmd-filter");
     const cmdItems = Array.from(document.querySelectorAll(".cmd-item"));
-    const cmdStatus = document.getElementById("cmd-status");
 
     filterInput.addEventListener("input", () => {
       const q = filterInput.value.trim().toLowerCase();
@@ -1132,8 +1362,6 @@ Feels: Dense and technical; near-black ground, crisp 1px hairlines, restrained i
       btn.addEventListener("click", () => {
         cmdItems.forEach((b) => b.setAttribute("aria-selected", "false"));
         btn.setAttribute("aria-selected", "true");
-        const id = btn.querySelector(".cmd-id").textContent;
-        cmdStatus.textContent = "Selected: " + id;
       });
     });
 
