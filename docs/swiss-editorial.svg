@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#F5F2EB"/>
+
+  <!-- Swiss 12-column Hairline Grid -->
+  <g stroke="#DDD8CE" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="720"/>
+    <line x1="266" y1="0" x2="266" y2="720"/>
+    <line x1="453" y1="0" x2="453" y2="720"/>
+    <line x1="640" y1="0" x2="640" y2="720"/>
+    <line x1="826" y1="0" x2="826" y2="720"/>
+    <line x1="1013" y1="0" x2="1013" y2="720"/>
+    <line x1="1200" y1="0" x2="1200" y2="720"/>
+    <line x1="0" y1="104" x2="1280" y2="104"/>
+    <line x1="0" y1="452" x2="1280" y2="452"/>
+  </g>
+
+  <!-- Masthead Bar -->
+  <text x="80" y="64" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="14" font-weight="700" letter-spacing="2.4" fill="#111111">ZÜRICH · INTERNATIONAL TYPOGRAPHIC STYLE</text>
+  <text x="1200" y="64" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#D92B2B">VOL. 07 — 12-COL GRID</text>
+
+  <!-- Vermilion Swiss Geometric Block -->
+  <rect x="80" y="136" width="340" height="284" fill="#D92B2B"/>
+  <text x="108" y="216" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="96" font-weight="800" letter-spacing="-4" fill="#F5F2EB">CH</text>
+  <text x="108" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#F5F2EB">GRID MODULE 1:1.618</text>
+
+  <!-- Monumental Headline -->
+  <text x="453" y="220" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="88" font-weight="800" letter-spacing="-3.5" fill="#111111">Clarity is</text>
+  <text x="453" y="312" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="88" font-weight="800" letter-spacing="-3.5" fill="#111111">an ethical</text>
+  <text x="453" y="404" font-family="Georgia,'Times New Roman',serif" font-size="88" font-style="italic" fill="#D92B2B">position.</text>
+
+  <!-- Bottom 3 Editorial Columns -->
+  <text x="80" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#111111">01 · ASYMMETRIC BALANCE</text>
+  <text x="80" y="524" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="15" fill="#444444">Flush-left rag-right typography anchored</text>
+  <text x="80" y="548" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="15" fill="#444444">strictly to mathematical column modules.</text>
+  <text x="80" y="572" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="15" fill="#444444">Zero ornament, total hierarchy.</text>
+
+  <text x="453" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#111111">02 · COLOR DISCIPLINE</text>
+  <rect x="453" y="514" width="76" height="58" fill="#111111"/>
+  <rect x="541" y="514" width="76" height="58" fill="#D92B2B"/>
+  <rect x="629" y="514" width="76" height="58" fill="#F5F2EB" stroke="#111111"/>
+  <text x="453" y="594" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#555555">#111111 · #D92B2B · #F5F2EB</text>
+
+  <text x="826" y="492" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#111111">03 · TYPE SPECIMEN</text>
+  <text x="826" y="556" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif" font-size="48" font-weight="700" fill="#111111">Aa 1957</text>
+  <text x="826" y="592" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#555555">NEUE HAAS GROTESK + NEWSREADER</text>
+
+  <!-- Bottom Floating Toolbar -->
+  <rect x="440" y="634" width="400" height="44" fill="#111111"/>
+  <text x="640" y="661" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#F5F2EB">SELECT · PAN · 100% · FIT ALL</text>
+</svg>

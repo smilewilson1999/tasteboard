@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="sh-te" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111315" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#E6E5E0"/>
+
+  <!-- Top Label -->
+  <text x="64" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#4B5563">TEENAGE SYNTH · OP-FIELD EDITION</text>
+  <text x="1216" y="54" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#FF4D00">128 BPM · 4-TRACK TAPE</text>
+
+  <!-- Main Matte Aluminum Synth Chassis -->
+  <g filter="url(#sh-te)">
+    <rect x="64" y="92" width="1152" height="492" rx="28" fill="#F4F3EE" stroke="#D1D0C8" stroke-width="2"/>
+
+    <!-- Speaker Grille Left -->
+    <g fill="#262626">
+      <circle cx="122" cy="156" r="4"/><circle cx="144" cy="156" r="4"/><circle cx="166" cy="156" r="4"/><circle cx="188" cy="156" r="4"/><circle cx="210" cy="156" r="4"/>
+      <circle cx="122" cy="178" r="4"/><circle cx="144" cy="178" r="4"/><circle cx="166" cy="178" r="4"/><circle cx="188" cy="178" r="4"/><circle cx="210" cy="178" r="4"/>
+      <circle cx="122" cy="200" r="4"/><circle cx="144" cy="200" r="4"/><circle cx="166" cy="200" r="4"/><circle cx="188" cy="200" r="4"/><circle cx="210" cy="200" r="4"/>
+      <circle cx="122" cy="222" r="4"/><circle cx="144" cy="222" r="4"/><circle cx="166" cy="222" r="4"/><circle cx="188" cy="222" r="4"/><circle cx="210" cy="222" r="4"/>
+      <circle cx="122" cy="244" r="4"/><circle cx="144" cy="244" r="4"/><circle cx="166" cy="244" r="4"/><circle cx="188" cy="244" r="4"/><circle cx="210" cy="244" r="4"/>
+    </g>
+
+    <!-- OLED Screen -->
+    <rect x="260" y="136" width="380" height="164" rx="14" fill="#111315"/>
+    <text x="284" y="168" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#0088FF">SYNTH · CLUSTER</text>
+    <text x="616" y="168" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#FF4D00">REC ●</text>
+    <path d="M284 236 Q314 184 344 236 T404 236 T464 236 T524 236 T584 236 T616 218" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <path d="M284 246 Q324 274 364 222 T444 244 T524 216 T616 244" fill="none" stroke="#0088FF" stroke-width="2" stroke-opacity="0.8"/>
+    <text x="284" y="284" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#9CA3AF">CUTOFF 74%   RES 38%   DRIVE 22%</text>
+
+    <!-- 4 Signature Color Encoders -->
+    <g>
+      <circle cx="724" cy="218" r="46" fill="#E5E4DF" stroke="#C8C7C0"/>
+      <circle cx="724" cy="218" r="34" fill="#0088FF"/>
+      <line x1="724" y1="218" x2="724" y2="190" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+      <circle cx="844" cy="218" r="46" fill="#E5E4DF" stroke="#C8C7C0"/>
+      <circle cx="844" cy="218" r="34" fill="#EAB308"/>
+      <line x1="844" y1="218" x2="866" y2="202" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
+
+      <circle cx="964" cy="218" r="46" fill="#E5E4DF" stroke="#C8C7C0"/>
+      <circle cx="964" cy="218" r="34" fill="#9CA3AF"/>
+      <line x1="964" y1="218" x2="942" y2="204" stroke="#111315" stroke-width="4" stroke-linecap="round"/>
+
+      <circle cx="1084" cy="218" r="46" fill="#E5E4DF" stroke="#C8C7C0"/>
+      <circle cx="1084" cy="218" r="34" fill="#FF4D00"/>
+      <line x1="1084" y1="218" x2="1102" y2="236" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tactile Keybed Row -->
+    <g>
+      <rect x="108" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="196" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="284" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="372" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="460" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="548" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="636" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="724" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="812" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="900" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="988" y="346" width="76" height="196" rx="12" fill="#FFFFFF" stroke="#D1D0C8" stroke-width="2"/>
+      <rect x="1076" y="346" width="96" height="196" rx="12" fill="#FF4D00"/>
+      <text x="1124" y="450" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#FFFFFF">PLAY</text>
+
+      <!-- Sharp Keys -->
+      <rect x="166" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="254" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="430" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="518" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="606" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="782" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+      <rect x="870" y="346" width="48" height="114" rx="8" fill="#1F2937"/>
+    </g>
+  </g>
+
+  <!-- Bottom Bar -->
+  <rect x="440" y="622" width="400" height="46" rx="23" fill="#F4F3EE" stroke="#D1D0C8"/>
+  <text x="640" y="650" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#111315">SELECT · PAN · 100% · FIT ALL</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="grid-sp" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111827" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#05070A"/>
+  <rect width="1280" height="720" fill="url(#grid-sp)"/>
+
+  <!-- Mission Top Strip -->
+  <rect x="48" y="30" width="1184" height="44" rx="4" fill="#0B1018" stroke="#1E293B"/>
+  <circle cx="72" cy="52" r="5" fill="#38BDF8"/>
+  <text x="90" y="57" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" letter-spacing="1.5" fill="#F8FAFC">SPACEX TELEMETRY · FLIGHT 09</text>
+  <text x="640" y="57" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#38BDF8">T+ 00:08:42.18</text>
+  <text x="1208" y="57" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#22C55E">NOMINAL · SECO-1</text>
+
+  <!-- Left Telemetry Trajectory Card -->
+  <rect x="48" y="98" width="760" height="480" rx="8" fill="#090D14" stroke="#1E293B"/>
+  <text x="76" y="134" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#64748B">01 · ORBITAL INSERTION TRAJECTORY</text>
+  <text x="76" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="34" font-weight="700" letter-spacing="1" fill="#F8FAFC">STARSHIP UPPER STAGE</text>
+
+  <!-- Earth horizon arc -->
+  <path d="M 76 520 Q 428 380 780 520" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M 96 490 Q 340 240 732 232" fill="none" stroke="#38BDF8" stroke-width="3.5"/>
+  <circle cx="732" cy="232" r="8" fill="#38BDF8"/>
+  <circle cx="732" cy="232" r="18" fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="640" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#38BDF8">APOGEE 210 KM</text>
+
+  <!-- Stage milestones -->
+  <circle cx="192" cy="396" r="5" fill="#94A3B8"/>
+  <text x="192" y="424" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#94A3B8">MAX-Q</text>
+  <circle cx="384" cy="296" r="5" fill="#F59E0B"/>
+  <text x="384" y="278" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#F59E0B">HOT-STAGE</text>
+
+  <!-- Bottom readout strip inside card -->
+  <line x1="76" y1="506" x2="780" y2="506" stroke="#1E293B"/>
+  <text x="76" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#64748B">VELOCITY</text>
+  <text x="76" y="558" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" fill="#F8FAFC">27,412 KM/H</text>
+  <text x="320" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#64748B">ALTITUDE</text>
+  <text x="320" y="558" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" fill="#38BDF8">209.4 KM</text>
+  <text x="556" y="532" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#64748B">PROPELLANT</text>
+  <text x="556" y="558" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" font-weight="700" fill="#22C55E">14.2% LOX</text>
+
+  <!-- Right Column: Engine Cluster & Gauges -->
+  <rect x="836" y="98" width="396" height="260" rx="8" fill="#090D14" stroke="#1E293B"/>
+  <text x="864" y="134" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#64748B">02 · RAPTOR VACUUM CLUSTER</text>
+  <circle cx="1034" cy="238" r="76" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="1034" cy="196" r="18" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="998" cy="258" r="18" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="1070" cy="258" r="18" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="1034" cy="238" r="12" fill="#F8FAFC"/>
+  <text x="864" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#94A3B8">3 RVAC ACTIVE · 230 TF THRUST</text>
+
+  <!-- Right Bottom: Palette & Telemetry Bars -->
+  <rect x="836" y="382" width="396" height="196" rx="8" fill="#090D14" stroke="#1E293B"/>
+  <text x="864" y="418" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#64748B">03 · HUD TOKEN MATRIX</text>
+  <rect x="864" y="438" width="76" height="44" rx="4" fill="#05070A" stroke="#334155"/>
+  <rect x="952" y="438" width="76" height="44" rx="4" fill="#38BDF8"/>
+  <rect x="1040" y="438" width="76" height="44" rx="4" fill="#22C55E"/>
+  <rect x="1128" y="438" width="76" height="44" rx="4" fill="#F59E0B"/>
+  <text x="864" y="514" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#E2E8F0">TABULAR-NUMS · 0.08EM TRACKING</text>
+  <text x="864" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#64748B">HIGH-CONTRAST MISSION HUD</text>
+
+  <!-- Bottom HUD Status -->
+  <rect x="440" y="622" width="400" height="44" rx="22" fill="#0B1018" stroke="#1E293B"/>
+  <text x="640" y="649" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#38BDF8">SELECT · PAN · 100% · FIT ALL · TELEMETRY LIVE</text>
+</svg>

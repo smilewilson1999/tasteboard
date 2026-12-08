@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="dots-lin" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#27272A"/>
+    </pattern>
+    <radialGradient id="glow-lin" cx="50%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#5E6AD2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#09090B"/>
+  <rect width="1280" height="720" fill="url(#dots-lin)"/>
+  <rect width="1280" height="720" fill="url(#glow-lin)"/>
+
+  <!-- Header Pills -->
+  <rect x="44" y="32" width="290" height="34" rx="17" fill="#141418" stroke="#27272A"/>
+  <circle cx="64" cy="49" r="5" fill="#5E6AD2"/>
+  <text x="80" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#E4E4E7">LINEAR PRECISION · @UI-SDK/CORE</text>
+
+  <rect x="1084" y="32" width="152" height="34" rx="17" fill="#5E6AD2" fill-opacity="0.18" stroke="#5E6AD2"/>
+  <text x="1160" y="54" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A5B4FC">⌘K TYPEAHEAD</text>
+
+  <!-- Left Card: Command Palette -->
+  <rect x="64" y="96" width="560" height="476" rx="16" fill="#111114" stroke="#27272A"/>
+  <rect x="88" y="122" width="512" height="48" rx="10" fill="#18181B" stroke="#3F3F46"/>
+  <text x="110" y="151" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" fill="#A1A1AA">Type a command or search issues...</text>
+  <rect x="546" y="134" width="38" height="24" rx="6" fill="#27272A"/>
+  <text x="565" y="150" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#D4D4D8">ESC</text>
+
+  <!-- Command rows -->
+  <rect x="88" y="186" width="512" height="52" rx="10" fill="#5E6AD2" fill-opacity="0.18" stroke="#5E6AD2" stroke-opacity="0.5"/>
+  <circle cx="114" cy="212" r="6" fill="#818CF8"/>
+  <text x="134" y="217" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Create new issue in Core Engine</text>
+  <text x="578" y="217" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A5B4FC">C</text>
+
+  <rect x="88" y="248" width="512" height="52" rx="10" fill="#18181B"/>
+  <circle cx="114" cy="274" r="6" fill="#F59E0B"/>
+  <text x="134" y="279" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" fill="#D4D4D8">Change status to In Progress</text>
+  <text x="578" y="279" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#71717A">S</text>
+
+  <rect x="88" y="310" width="512" height="52" rx="10" fill="#18181B"/>
+  <circle cx="114" cy="336" r="6" fill="#10B981"/>
+  <text x="134" y="341" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" fill="#D4D4D8">Assign to Cycle 14 · Q4 Ship</text>
+  <text x="578" y="341" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#71717A">⇧C</text>
+
+  <rect x="88" y="372" width="512" height="52" rx="10" fill="#18181B"/>
+  <circle cx="114" cy="398" r="6" fill="#EF4444"/>
+  <text x="134" y="403" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14" fill="#D4D4D8">Set Priority: Urgent (P0)</text>
+  <text x="578" y="403" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#71717A">P</text>
+
+  <line x1="88" y1="452" x2="600" y2="452" stroke="#27272A"/>
+  <text x="88" y="484" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#71717A">PRIMITIVES · createTypeahead · bindDrag · animateIn</text>
+  <rect x="88" y="502" width="128" height="44" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="152" y="529" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#E4E4E7">#09090B</text>
+  <rect x="228" y="502" width="128" height="44" rx="8" fill="#5E6AD2"/>
+  <text x="292" y="529" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#FFFFFF">#5E6AD2</text>
+  <rect x="368" y="502" width="128" height="44" rx="8" fill="#18181B" stroke="#3F3F46"/>
+  <text x="432" y="529" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A1A1AA">#18181B</text>
+
+  <!-- Right Card: Precision Typography + Velocity Chart -->
+  <rect x="656" y="96" width="560" height="232" rx="16" fill="#111114" stroke="#27272A"/>
+  <text x="688" y="134" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.4" fill="#71717A">02 · OBSIDIAN HAIRLINE SYSTEM</text>
+  <text x="688" y="198" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="48" font-weight="600" letter-spacing="-1.5" fill="#FAFAFA">Zero friction.</text>
+  <text x="688" y="246" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="48" font-weight="600" letter-spacing="-1.5" fill="#5E6AD2">Sub-50ms feel.</text>
+  <text x="688" y="294" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A1A1AA">1px borders · 0.08 specular top-edge · keyboard-first</text>
+
+  <!-- Right Bottom Card: Cycle Burnup -->
+  <rect x="656" y="352" width="560" height="220" rx="16" fill="#111114" stroke="#27272A"/>
+  <text x="688" y="390" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.4" fill="#71717A">03 · CYCLE 14 VELOCITY</text>
+  <text x="1184" y="390" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#10B981">84% SHIPPED</text>
+  <path d="M688 532 L760 510 L832 496 L904 468 L976 452 L1048 424 L1120 408 L1184 398" fill="none" stroke="#5E6AD2" stroke-width="3"/>
+  <path d="M688 532 L760 510 L832 496 L904 468 L976 452 L1048 424 L1120 408 L1184 398 L1184 544 L688 544 Z" fill="#5E6AD2" fill-opacity="0.14"/>
+  <circle cx="1120" cy="408" r="5" fill="#818CF8"/>
+  <circle cx="1184" cy="398" r="5" fill="#10B981"/>
+
+  <!-- Bottom Floating Toolbar -->
+  <rect x="440" y="622" width="400" height="46" rx="23" fill="#141418" stroke="#27272A"/>
+  <rect x="452" y="630" width="76" height="30" rx="15" fill="#5E6AD2"/>
+  <text x="490" y="650" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Select</text>
+  <text x="564" y="650" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" fill="#A1A1AA">Pan</text>
+  <text x="640" y="650" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#71717A">100%</text>
+  <text x="720" y="650" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" fill="#A1A1AA">Fit All</text>
+  <text x="794" y="650" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#818CF8">18.3KB</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <pattern id="dots-ac" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D6D1C7"/>
+    </pattern>
+    <filter id="sh-ac" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#1C1917" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#F7F4EE"/>
+  <rect width="1280" height="720" fill="url(#dots-ac)"/>
+
+  <!-- Top Bar -->
+  <rect x="40" y="32" width="248" height="36" rx="18" fill="#FFFFFF" stroke="#E5DFD5"/>
+  <circle cx="62" cy="50" r="6" fill="#D97706"/>
+  <text x="78" y="55" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#1C1917">ARTIFACT CAFE · TASTEBOARD</text>
+
+  <rect x="1084" y="32" width="156" height="36" rx="18" fill="#1C1917"/>
+  <text x="1162" y="55" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#FAF8F4">OPEN REVIEW ↗</text>
+
+  <!-- Main Editorial Canvas Card -->
+  <g filter="url(#sh-ac)">
+    <rect x="64" y="102" width="540" height="460" rx="20" fill="#FFFFFF" stroke="#E7E2D8"/>
+    <text x="96" y="144" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#A8A29E">01 · EDITORIAL REVIEW SURFACE</text>
+    <text x="96" y="212" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="700" fill="#1C1917">Warm paper,</text>
+    <text x="96" y="272" font-family="Georgia,'Times New Roman',serif" font-size="54" font-style="italic" fill="#B45309">sharp critique.</text>
+    <text x="96" y="318" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" fill="#57534E">Async spatial review for teams shipping design specs,</text>
+    <text x="96" y="342" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="16" fill="#57534E">moodboards, and live HTML artifacts in one URL.</text>
+
+    <!-- Swatch Strip -->
+    <rect x="96" y="384" width="84" height="64" rx="10" fill="#1C1917"/>
+    <rect x="192" y="384" width="84" height="64" rx="10" fill="#FAF8F4" stroke="#E5DFD5"/>
+    <rect x="288" y="384" width="84" height="64" rx="10" fill="#D97706"/>
+    <rect x="384" y="384" width="84" height="64" rx="10" fill="#15803D"/>
+    <rect x="480" y="384" width="84" height="64" rx="10" fill="#E7E2D8"/>
+
+    <text x="96" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">#1C1917</text>
+    <text x="192" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">#FAF8F4</text>
+    <text x="288" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">#D97706</text>
+    <text x="384" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">#15803D</text>
+    <text x="480" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">#E7E2D8</text>
+
+    <rect x="96" y="496" width="160" height="36" rx="18" fill="#1C1917"/>
+    <text x="176" y="519" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Pin Feedback</text>
+    <rect x="268" y="496" width="144" height="36" rx="18" fill="#FAF8F4" stroke="#D6D1C7"/>
+    <text x="340" y="519" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#1C1917">Share Link</text>
+  </g>
+
+  <!-- Right Column: Comment Thread Card -->
+  <g filter="url(#sh-ac)">
+    <rect x="646" y="102" width="570" height="214" rx="20" fill="#FFFFFF" stroke="#E7E2D8"/>
+    <circle cx="688" cy="146" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="688" y="151" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#B45309">1</text>
+    <text x="718" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#1C1917">Area Comment · Select Mode</text>
+    <text x="718" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#78716C">WILSON · 2M AGO · RESOLVED</text>
+    <rect x="1090" y="130" width="96" height="26" rx="13" fill="#DCFCE7"/>
+    <text x="1138" y="147" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" fill="#15803D">APPROVED</text>
+    <text x="674" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" fill="#44403C">“Keep the serif headline weight at 700 and warm paper</text>
+    <text x="674" y="230" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" fill="#44403C">canvas so pins pop without heavy dark borders.”</text>
+    <rect x="674" y="256" width="512" height="36" rx="10" fill="#FAF8F4" stroke="#E7E2D8"/>
+    <text x="692" y="279" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" fill="#A8A29E">Reply or @mention agent to iterate v2...</text>
+  </g>
+
+  <!-- Right Column: Typography & Tokens Card -->
+  <g filter="url(#sh-ac)">
+    <rect x="646" y="342" width="570" height="220" rx="20" fill="#1C1917"/>
+    <text x="678" y="382" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#A8A29E">02 · TYPE SPEC &amp; RHYTHM</text>
+    <text x="678" y="454" font-family="Georgia,'Times New Roman',serif" font-size="64" fill="#FAF8F4">Aa Bb Cc</text>
+    <text x="976" y="424" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#D97706">SERIF DISPLAY</text>
+    <text x="976" y="446" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#E7E5E4">Newsreader / Georgia</text>
+    <text x="976" y="476" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#22C55E">RADIUS · 16–20px</text>
+    <text x="976" y="498" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A8A29E">GRID · 8px BASE</text>
+    <line x1="678" y1="518" x2="1184" y2="518" stroke="#292524"/>
+    <text x="678" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#A8A29E">INTERACTIVE CANVAS · SELECT DEFAULT · @UI-SDK/CORE</text>
+  </g>
+
+  <!-- Bottom Floating Spatial Toolbar -->
+  <g filter="url(#sh-ac)">
+    <rect x="440" y="624" width="400" height="48" rx="24" fill="#FFFFFF" stroke="#E5DFD5"/>
+    <rect x="452" y="632" width="76" height="32" rx="16" fill="#1C1917"/>
+    <text x="490" y="653" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Select</text>
+    <text x="564" y="653" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#57534E">Pan</text>
+    <text x="640" y="653" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#78716C">100%</text>
+    <text x="720" y="653" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#57534E">Fit All</text>
+    <text x="794" y="653" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#D97706">⌘K</text>
+  </g>
+</svg>

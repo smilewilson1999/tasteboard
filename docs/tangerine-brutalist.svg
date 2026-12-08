@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#FF5A00"/>
+
+  <!-- Hard Grid Lines -->
+  <line x1="0" y1="84" x2="1280" y2="84" stroke="#0A0A0A" stroke-width="4"/>
+  <line x1="640" y1="84" x2="640" y2="720" stroke="#0A0A0A" stroke-width="4"/>
+
+  <!-- Top Ticker -->
+  <text x="48" y="54" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" font-weight="700" fill="#0A0A0A">TANGERINE BRUTALIST // ISSUE 04</text>
+  <rect x="1032" y="20" width="204" height="44" fill="#0A0A0A"/>
+  <text x="1134" y="49" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700" fill="#FFFFFF">ZERO BLUR · 4PX</text>
+
+  <!-- Left Brutalist Poster Card with Hard Offset Shadow -->
+  <rect x="64" y="132" width="528" height="480" fill="#0A0A0A"/>
+  <rect x="52" y="120" width="528" height="480" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4"/>
+
+  <rect x="80" y="148" width="168" height="34" fill="#FF5A00" stroke="#0A0A0A" stroke-width="3"/>
+  <text x="164" y="170" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0A0A0A">LOUD BY DESIGN</text>
+
+  <text x="80" y="274" font-family="-apple-system,BlinkMacSystemFont,'Arial Black',sans-serif" font-size="76" font-weight="900" letter-spacing="-3" fill="#0A0A0A">NO SOFT</text>
+  <text x="80" y="352" font-family="-apple-system,BlinkMacSystemFont,'Arial Black',sans-serif" font-size="76" font-weight="900" letter-spacing="-3" fill="#FF5A00">SHADOWS.</text>
+
+  <text x="80" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#0A0A0A">4px solid strokes. 8px hard offsets.</text>
+  <text x="80" y="436" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#0A0A0A">Raw grotesque type built for scroll-stopping impact.</text>
+
+  <!-- CTA Button with hard shadow -->
+  <rect x="88" y="502" width="232" height="58" fill="#0A0A0A"/>
+  <rect x="80" y="494" width="232" height="58" fill="#FFEA00" stroke="#0A0A0A" stroke-width="4"/>
+  <text x="196" y="531" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" font-weight="700" fill="#0A0A0A">SHIP IT NOW →</text>
+
+  <!-- Right Top Card: Brutalist Swatch Blocks -->
+  <rect x="692" y="132" width="540" height="220" fill="#0A0A0A"/>
+  <rect x="680" y="120" width="540" height="220" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4"/>
+  <text x="708" y="158" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0A0A0A">01 // HIGH-VOLTAGE PALETTE</text>
+  <rect x="708" y="180" width="112" height="104" fill="#FF5A00" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="832" y="180" width="112" height="104" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="956" y="180" width="112" height="104" fill="#FFEA00" stroke="#0A0A0A" stroke-width="3"/>
+  <rect x="1080" y="180" width="112" height="104" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="3"/>
+  <text x="708" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#0A0A0A">#FF5A00</text>
+  <text x="832" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#0A0A0A">#0A0A0A</text>
+  <text x="956" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#0A0A0A">#FFEA00</text>
+  <text x="1080" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" fill="#0A0A0A">#FFFFFF</text>
+
+  <!-- Right Bottom Card: Component Rules -->
+  <rect x="692" y="384" width="540" height="228" fill="#0A0A0A"/>
+  <rect x="680" y="372" width="540" height="228" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="712" y="416" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#FFEA00">02 // STRUCTURAL RULES</text>
+  <text x="712" y="468" font-family="-apple-system,BlinkMacSystemFont,'Arial Black',sans-serif" font-size="36" font-weight="900" fill="#FFFFFF">RADIUS: 0PX</text>
+  <text x="712" y="514" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#FF5A00">BORDER: 4PX SOLID #0A0A0A</text>
+  <text x="712" y="550" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#FFFFFF">SHADOW: 12PX 12PX 0 #0A0A0A</text>
+
+  <!-- Bottom Bar -->
+  <rect x="440" y="644" width="400" height="44" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="4"/>
+  <text x="640" y="672" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" font-weight="700" fill="#0A0A0A">SELECT · PAN · 100% · FIT ALL</text>
+</svg>

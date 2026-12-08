@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="ti-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEAE4"/>
+      <stop offset="100%" stop-color="#DDDAD2"/>
+    </linearGradient>
+    <linearGradient id="ti-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F7F4"/>
+      <stop offset="50%" stop-color="#B8B4AC"/>
+      <stop offset="100%" stop-color="#78756E"/>
+    </linearGradient>
+    <filter id="sh-ti" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#1D1D1F" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#ti-bg)"/>
+
+  <!-- Header -->
+  <text x="64" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="600" letter-spacing="2.2" fill="#6E6E73">TITANIUM HARDWARE · GRADE 5</text>
+  <text x="1216" y="58" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#6E6E73">CNC TOLERANCE ±0.01MM</text>
+
+  <!-- Left Hero Hardware Card -->
+  <g filter="url(#sh-ti)">
+    <rect x="64" y="96" width="540" height="492" rx="28" fill="#1D1D1F"/>
+    <!-- Precision Titanium Dial -->
+    <circle cx="334" cy="290" r="136" fill="url(#ti-ring)"/>
+    <circle cx="334" cy="290" r="112" fill="#141416"/>
+    <circle cx="334" cy="290" r="96" fill="none" stroke="#3A3A3C" stroke-width="2" stroke-dasharray="4 10"/>
+    <line x1="334" y1="290" x2="334" y2="210" stroke="#F5F5F7" stroke-width="4" stroke-linecap="round"/>
+    <line x1="334" y1="290" x2="394" y2="322" stroke="#FF6B00" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="334" cy="290" r="9" fill="#FF6B00"/>
+
+    <!-- Anodized Action Button -->
+    <rect x="466" y="254" width="16" height="72" rx="6" fill="#FF6B00"/>
+
+    <text x="100" y="486" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="34" font-weight="600" letter-spacing="-0.8" fill="#F5F5F7">Bead-blasted calm.</text>
+    <text x="100" y="520" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" fill="#A1A1A6">Natural titanium chamfer, sapphire depth, safety orange.</text>
+    <text x="100" y="556" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#FF6B00">TI-6AL-4V · SATIN FINISH · 120HZ</text>
+  </g>
+
+  <!-- Right Top Card: Material Palette -->
+  <g filter="url(#sh-ti)">
+    <rect x="636" y="96" width="580" height="232" rx="28" fill="#F8F7F4" stroke="#D5D2CA"/>
+    <text x="672" y="138" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#6E6E73">01 · MATERIAL SWATCHES</text>
+    <rect x="672" y="164" width="116" height="96" rx="16" fill="#E4E2DD" stroke="#C8C4BC"/>
+    <rect x="804" y="164" width="116" height="96" rx="16" fill="#8E8D8A"/>
+    <rect x="936" y="164" width="116" height="96" rx="16" fill="#1D1D1F"/>
+    <rect x="1068" y="164" width="116" height="96" rx="16" fill="#FF6B00"/>
+    <text x="672" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#6E6E73">NATURAL TI</text>
+    <text x="804" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#6E6E73">RAW ALLOY</text>
+    <text x="936" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#6E6E73">CARBON INK</text>
+    <text x="1068" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#FF6B00">ACTION ORG</text>
+  </g>
+
+  <!-- Right Bottom Card: Spec Sheet -->
+  <g filter="url(#sh-ti)">
+    <rect x="636" y="356" width="580" height="232" rx="28" fill="#F8F7F4" stroke="#D5D2CA"/>
+    <text x="672" y="398" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#6E6E73">02 · INDUSTRIAL SPEC</text>
+    <text x="672" y="456" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="44" font-weight="600" letter-spacing="-1.2" fill="#1D1D1F">SF Pro · Optical</text>
+    <line x1="672" y1="484" x2="1180" y2="484" stroke="#E2DFD8"/>
+    <text x="672" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#424245">CORNER CONTINUITY · SQUIRCLE 28PX</text>
+    <text x="672" y="546" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#6E6E73">ELEVATION · AMBIENT DIFFUSE + 1PX RIM</text>
+  </g>
+
+  <!-- Bottom Toolbar -->
+  <rect x="440" y="624" width="400" height="46" rx="23" fill="#F8F7F4" stroke="#D5D2CA"/>
+  <text x="640" y="652" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#1D1D1F">Select   ·   Pan   ·   100%   ·   Fit All</text>
+</svg>
