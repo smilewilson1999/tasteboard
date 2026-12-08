@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obsidian DevTool — Tasteboard</title>
+  <meta name="description" content="Review-ready design language board for a dense dark technical UI. Inspect tokens, type scale, states, and motion, then pin comments on any piece.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --taste-ground: #0b0b0c;
+      --taste-surface: #121214;
+      --taste-elevated: #19191d;
+      --taste-ink: #ededed;
+      --taste-ink-soft: #a1a1aa;
+      --taste-ink-muted: #8e8e98;
+      --taste-line: rgba(255, 255, 255, 0.09);
+      --taste-line-strong: rgba(255, 255, 255, 0.18);
+      --taste-accent: #5e6ad2;
+      --taste-accent-ink: #99a2ff;
+      --taste-accent-soft: rgba(94, 106, 210, 0.16);
+      --taste-ok: #4ade80;
+      --taste-warn: #fbbf24;
+      --taste-bad: #f87171;
+      --taste-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --taste-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --taste-radius-control: 6px;
+      --taste-radius-panel: 10px;
+      --taste-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --taste-dur: 120ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--taste-ground);
+      color: var(--taste-ink);
+      font-family: var(--taste-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--taste-accent-ink);
+      outline-offset: 2px;
+    }
+
+    .board {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .board-header {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-surface);
+      border-radius: var(--taste-radius-panel);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-accent-ink);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--taste-ink);
+    }
+
+    .feels {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--taste-ink-soft);
+      max-width: 60ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-elevated);
+      color: var(--taste-ink);
+      font-family: var(--taste-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 9px 13px;
+      border-radius: var(--taste-radius-control);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background var(--taste-dur) var(--taste-ease), border-color var(--taste-dur) var(--taste-ease), color var(--taste-dur) var(--taste-ease);
+    }
+
+    .btn:hover {
+      background: #232329;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn:active {
+      background: #141418;
+    }
+
+    .btn-primary {
+      background: var(--taste-accent);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #6c77de;
+      border-color: transparent;
+    }
+
+    .btn-primary:active {
+      background: #525dc2;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--taste-ink-soft);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: transparent;
+      color: var(--taste-ink);
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      border-top: 1px solid var(--taste-line);
+      padding-top: 20px;
+    }
+
+    @media (min-width: 800px) {
+      .rules-grid {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .rule-label {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--taste-ink-soft);
+    }
+
+    .rules-list li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .rules-list li::before {
+      content: "—";
+      color: var(--taste-ink-muted);
+      flex-shrink: 0;
+    }
+
+    .meta-kv {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--taste-ink-soft);
+    }
+
+    .meta-kv strong {
+      color: var(--taste-ink);
+      font-weight: 500;
+    }
+
+    .piece {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-surface);
+      border-radius: var(--taste-radius-panel);
+      overflow: hidden;
+      transition: border-color 180ms var(--taste-ease);
+    }
+
+    .piece.is-targeted {
+      border-color: var(--taste-accent-ink);
+    }
+
+    .piece-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--taste-line);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .piece-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--taste-ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .piece-tag {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+    }
+
+    .piece-body {
+      padding: 24px 20px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .palette-strip {
+      display: flex;
+      height: 52px;
+      border-radius: var(--taste-radius-control);
+      overflow: hidden;
+      border: 1px solid var(--taste-line);
+      margin-bottom: 18px;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-item {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      transition: border-color var(--taste-dur) var(--taste-ease);
+    }
+
+    .swatch-item:hover {
+      border-color: var(--taste-line-strong);
+    }
+
+    .swatch-chip {
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--taste-line);
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--taste-ink);
+    }
+
+    .swatch-meta {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .font-card {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .font-aa {
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--taste-ink);
+    }
+
+    .font-glyphs {
+      font-size: 14px;
+      color: var(--taste-ink-soft);
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .weight-rows {
+      border-top: 1px solid var(--taste-line);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--taste-ink-soft);
+    }
+
+    .weight-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scale-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scale-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 0;
+      border-top: 1px solid var(--taste-line);
+    }
+
+    .scale-row:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .scale-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .scale-spec {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+    }
+
+    .cmd-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-panel);
+      overflow: hidden;
+    }
+
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--taste-line);
+    }
+
+    .cmd-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--taste-ink);
+      font-family: var(--taste-sans);
+      font-size: 15px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .cmd-input::placeholder {
+      color: var(--taste-ink-muted);
+    }
+
+    .kbd {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-soft);
+      background: var(--taste-elevated);
+      border: 1px solid var(--taste-line);
+      border-radius: 4px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .cmd-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--taste-ink);
+      font-family: var(--taste-sans);
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: var(--taste-radius-control);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background var(--taste-dur) var(--taste-ease);
+    }
+
+    .cmd-item:hover,
+    .cmd-item[aria-selected="true"] {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .cmd-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cmd-id {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+      flex-shrink: 0;
+    }
+
+    .cmd-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill {
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--taste-line);
+      color: var(--taste-ink-soft);
+      flex-shrink: 0;
+    }
+
+    .pill-accent {
+      background: var(--taste-accent-soft);
+      border-color: rgba(153, 162, 255, 0.28);
+      color: var(--taste-accent-ink);
+    }
+
+    .pill-ok {
+      border-color: rgba(74, 222, 128, 0.3);
+      color: var(--taste-ok);
+    }
+
+    .pill-warn {
+      border-color: rgba(251, 191, 36, 0.3);
+      color: var(--taste-warn);
+    }
+
+    .cmd-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-top: 1px solid var(--taste-line);
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+    }
+
+    .comp-block {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comp-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-line);
+      border-radius: var(--taste-radius-control);
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--taste-ink-soft);
+      font-family: var(--taste-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background var(--taste-dur) var(--taste-ease), color var(--taste-dur) var(--taste-ease);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--taste-elevated);
+      color: var(--taste-ink);
+    }
+
+    .depth-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .depth-tile {
+      padding: 14px 12px;
+      border: 1px solid var(--taste-line);
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      color: var(--taste-ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .motion-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .motion-stage {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .motion-box {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-control);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .motion-track {
+      height: 56px;
+      border: 1px solid var(--taste-line);
+      border-radius: var(--taste-radius-control);
+      background: var(--taste-surface);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      justify-content: space-between;
+    }
+
+    .motion-chip {
+      padding: 6px 12px;
+      border-radius: var(--taste-radius-control);
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-elevated);
+      font-size: 13px;
+      font-weight: 500;
+      animation: colorPulse 2.8s var(--taste-ease) infinite;
+    }
+
+    .motion-lift {
+      padding: 6px 12px;
+      border-radius: var(--taste-radius-control);
+      border: 1px solid rgba(153, 162, 255, 0.3);
+      background: var(--taste-accent-soft);
+      color: var(--taste-accent-ink);
+      font-size: 13px;
+      font-weight: 500;
+      animation: microLift 2.8s var(--taste-ease) infinite;
+    }
+
+    .is-paused .motion-chip,
+    .is-paused .motion-lift {
+      animation-play-state: paused;
+    }
+
+    @keyframes colorPulse {
+      0%, 20%, 100% {
+        background: #19191d;
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #a1a1aa;
+      }
+      45%, 70% {
+        background: #232329;
+        border-color: rgba(255, 255, 255, 0.32);
+        color: #ededed;
+      }
+    }
+
+    @keyframes microLift {
+      0%, 20%, 100% {
+        transform: translateY(0);
+        opacity: 0.78;
+      }
+      45%, 70% {
+        transform: translateY(-3px);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .motion-chip,
+      .motion-lift {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .app-card {
+      max-width: 580px;
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-ground);
+      border-radius: var(--taste-radius-panel);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .app-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .app-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--taste-line);
+      border-bottom: 1px solid var(--taste-line);
+      padding: 14px 0;
+    }
+
+    .app-metric-label {
+      font-size: 12px;
+      color: var(--taste-ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .app-metric-val {
+      font-family: var(--taste-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--taste-ink);
+    }
+
+    .app-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--taste-elevated);
+      border: 1px solid var(--taste-line-strong);
+      color: var(--taste-ink);
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: var(--taste-radius-control);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 150ms var(--taste-ease), transform 150ms var(--taste-ease);
+      z-index: 50;
+    }
+
+    .toast.is-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header id="board-header" class="board-header" data-ac-part="header" data-ac-label="Header and Design Rules">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">Tasteboard · Design Spec for Review</p>
+          <h1>Obsidian DevTool</h1>
+          <p class="feels">Dense and technical; near-black ground, crisp 1px hairlines, restrained indigo accent, motion you barely notice.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-copy-css" type="button" class="btn btn-primary">Copy :root CSS</button>
+          <button id="btn-copy-md" type="button" class="btn">Copy DESIGN.md</button>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <div id="rules-core" data-ac-part="header/rules" data-ac-label="Quantified Rules">
+          <p class="rule-label">Rules</p>
+          <ul class="rules-list">
+            <li>Ink #ededed / #a1a1aa / #8e8e98 on #0b0b0c ground; panels #121214; never pure #ffffff body text</li>
+            <li>Headings weight 500 at -0.025em tracking; body 15/24 weight 400; never weights above 500</li>
+            <li>Hairlines 1px white at 9% alpha (18% on focus/interactive), never opaque grey borders</li>
+            <li>Radius 6px on controls and inputs, 10px on panels and shells; zero drop shadows on dark</li>
+            <li>Hover transitions 120ms cubic-bezier(0.16,1,0.3,1), color-only; max vertical shift 3px</li>
+          </ul>
+        </div>
+        <div id="rules-guardrails" class="meta-kv" data-ac-part="header/guardrails" data-ac-label="Swaps and Avoid">
+          <div>
+            <p class="rule-label">Font Swaps</p>
+            <div><strong>Inter</strong> (UI &amp; display) + <strong>JetBrains Mono</strong> (IDs, specs, keycaps)</div>
+          </div>
+          <div>
+            <p class="rule-label">Avoid</p>
+            <div>Saturated accents outside primary CTA/focus, blurred glow outlines, drop shadows on dark surfaces, bold (700) headings.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="piece-palette" class="piece" data-ac-part="palette" data-ac-label="Palette and Color Share">
+      <div class="piece-bar">
+        <h2 class="piece-title">Palette <span class="piece-tag">proportional surface share · click any swatch to copy</span></h2>
+        <span class="piece-tag">AA ≥ 4.5:1 verified</span>
+      </div>
+      <div class="piece-body">
+        <div class="palette-strip" role="img" aria-label="Color share strip: 56% ground, 24% surface, 10% elevated, 6% ink, 4% accent">
+          <div style="width:56%;background:#0b0b0c"></div>
+          <div style="width:24%;background:#121214"></div>
+          <div style="width:10%;background:#19191d"></div>
+          <div style="width:6%;background:#ededed"></div>
+          <div style="width:4%;background:#5e6ad2"></div>
+        </div>
+        <div class="swatch-grid">
+          <button id="swatch-ground" type="button" class="swatch-item" data-copy="#0b0b0c" data-ac-part="palette/ground" data-ac-label="Ground #0b0b0c">
+            <span class="swatch-chip" style="background:#0b0b0c"></span>
+            <span class="swatch-name">Ground</span>
+            <span class="swatch-meta"><span>#0b0b0c</span><span>56%</span></span>
+          </button>
+          <button id="swatch-surface" type="button" class="swatch-item" data-copy="#121214" data-ac-part="palette/surface" data-ac-label="Surface #121214">
+            <span class="swatch-chip" style="background:#121214"></span>
+            <span class="swatch-name">Panel Surface</span>
+            <span class="swatch-meta"><span>#121214</span><span>24%</span></span>
+          </button>
+          <button id="swatch-elevated" type="button" class="swatch-item" data-copy="#19191d" data-ac-part="palette/elevated" data-ac-label="Elevated #19191d">
+            <span class="swatch-chip" style="background:#19191d"></span>
+            <span class="swatch-name">Control Fill</span>
+            <span class="swatch-meta"><span>#19191d</span><span>10%</span></span>
+          </button>
+          <button id="swatch-ink" type="button" class="swatch-item" data-copy="#ededed" data-ac-part="palette/ink" data-ac-label="Primary Ink #ededed">
+            <span class="swatch-chip" style="background:#ededed"></span>
+            <span class="swatch-name">Primary Ink</span>
+            <span class="swatch-meta"><span>#ededed</span><span>17.5:1</span></span>
+          </button>
+          <button id="swatch-accent" type="button" class="swatch-item" data-copy="#5e6ad2" data-ac-part="palette/accent" data-ac-label="Accent #5e6ad2">
+            <span class="swatch-chip" style="background:#5e6ad2"></span>
+            <span class="swatch-name">Indigo Accent</span>
+            <span class="swatch-meta"><span>#5e6ad2</span><span>4%</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="piece-fonts" class="piece" data-ac-part="fonts" data-ac-label="Fonts Specimen">
+        <div class="piece-bar">
+          <h2 class="piece-title">Fonts <span class="piece-tag">2 families · weights 400 / 500</span></h2>
+        </div>
+        <div class="piece-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div id="font-inter" class="font-card" data-ac-part="fonts/inter" data-ac-label="Inter Sans">
+            <div class="font-aa" style="font-family:var(--taste-sans)">Aa</div>
+            <p class="font-glyphs" style="font-family:var(--taste-sans)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</p>
+            <div class="weight-rows">
+              <div class="weight-row"><span style="font-weight:500;color:var(--taste-ink)">Inter 500 — Medium</span><span>Headings, buttons, active tabs</span></div>
+              <div class="weight-row"><span style="font-weight:400;color:var(--taste-ink)">Inter 400 — Regular</span><span>Body prose, list rows, descriptions</span></div>
+            </div>
+          </div>
+          <div id="font-mono" class="font-card" data-ac-part="fonts/mono" data-ac-label="JetBrains Mono">
+            <div class="font-aa" style="font-family:var(--taste-mono)">01</div>
+            <p class="font-glyphs" style="font-family:var(--taste-mono)">ENG-412 · 120ms · rgba(255,255,255,0.09) · #5e6ad2</p>
+            <div class="weight-rows">
+              <div class="weight-row"><span style="font-family:var(--taste-mono);font-weight:500;color:var(--taste-ink)">JetBrains Mono 400/500</span><span>Issue IDs, metrics, shortcuts</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="piece-type-scale" class="piece" data-ac-part="type-scale" data-ac-label="Type Scale">
+        <div class="piece-bar">
+          <h2 class="piece-title">Type scale <span class="piece-tag">real copy at exact size</span></h2>
+        </div>
+        <div class="piece-body">
+          <div class="scale-list">
+            <div id="scale-display" class="scale-row" data-ac-part="type-scale/display" data-ac-label="Display 36/40">
+              <span class="scale-spec">display · 500 · 36/40 · -0.025em</span>
+              <div style="font-size:36px;line-height:40px;font-weight:500;letter-spacing:-0.025em;">Ship issues without noise</div>
+            </div>
+            <div id="scale-heading" class="scale-row" data-ac-part="type-scale/heading" data-ac-label="Section Heading 20/26">
+              <span class="scale-spec">heading · 500 · 20/26 · -0.015em</span>
+              <div style="font-size:20px;line-height:26px;font-weight:500;letter-spacing:-0.015em;">Cycle 18 — Release readiness</div>
+            </div>
+            <div id="scale-body" class="scale-row" data-ac-part="type-scale/body" data-ac-label="Body 15/24">
+              <span class="scale-spec">body · 400 · 15/24 · -0.01em</span>
+              <div style="font-size:15px;line-height:24px;color:var(--taste-ink-soft);letter-spacing:-0.01em;">Keyboard-first triage keeps every action within two keystrokes, with 1px hairlines replacing heavy card frames.</div>
+            </div>
+            <div id="scale-caption" class="scale-row" data-ac-part="type-scale/caption" data-ac-label="Caption and Mono 12/18">
+              <span class="scale-spec">mono · 400 · 12/18 · +0.02em</span>
+              <div style="font-family:var(--taste-mono);font-size:12px;line-height:18px;color:var(--taste-ink-muted);letter-spacing:0.02em;">ENG-412 · UPDATED 4M AGO · 99.98% UPTIME</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="piece-signature" class="piece" data-ac-part="signature" data-ac-label="Signature — Command Palette">
+      <div class="piece-bar">
+        <h2 class="piece-title">Signature · Command palette &amp; issue triage <span class="piece-tag">live interactive filter</span></h2>
+        <span class="piece-tag">try typing "sync" or clicking a row</span>
+      </div>
+      <div class="piece-body">
+        <div class="cmd-shell">
+          <div class="cmd-input-row">
+            <label for="cmd-filter" class="piece-tag" style="color:var(--taste-accent-ink)">&gt;</label>
+            <input id="cmd-filter" class="cmd-input" type="text" placeholder="Filter issues or jump to command…" autocomplete="off">
+            <kbd class="kbd">⌘K</kbd>
+          </div>
+          <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Sample issues">
+            <li>
+              <button type="button" class="cmd-item" role="option" aria-selected="true" data-search="sync edge cache invalidation">
+                <span class="cmd-left"><span class="cmd-id">ENG-412</span><span class="cmd-title">Sync edge cache invalidation on publish</span></span>
+                <span class="pill pill-accent">In Progress</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="inline html border currentcolor">
+                <span class="cmd-left"><span class="cmd-id">ENG-418</span><span class="cmd-title">Use currentColor hairline on inline editor</span></span>
+                <span class="pill pill-ok">Ready</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="audit contrast dark mode">
+                <span class="cmd-left"><span class="cmd-id">ENG-421</span><span class="cmd-title">Audit AA contrast across muted captions</span></span>
+                <span class="pill pill-warn">Review</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="cmd-item" role="option" aria-selected="false" data-search="export root css tokens">
+                <span class="cmd-left"><span class="cmd-id">ENG-425</span><span class="cmd-title">Export approved :root tokens to DESIGN.md</span></span>
+                <span class="pill">Backlog</span>
+              </button>
+            </li>
+          </ul>
+          <div class="cmd-foot">
+            <span id="cmd-status">Selected: ENG-412</span>
+            <span>↑↓ Navigate · Enter Select</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="piece-components" class="piece" data-ac-part="components" data-ac-label="Components and Depth">
+      <div class="piece-bar">
+        <h2 class="piece-title">Components · States, controls &amp; radii <span class="piece-tag">real :hover, :active, :focus-visible</span></h2>
+      </div>
+      <div class="piece-body two-col">
+        <div id="comp-buttons" class="comp-block" data-ac-part="components/buttons" data-ac-label="Buttons and Controls">
+          <p class="rule-label" style="margin:0">Buttons &amp; Segmented Control</p>
+          <div class="comp-row">
+            <button id="demo-btn-primary" type="button" class="btn btn-primary">Deploy v2.4</button>
+            <button id="demo-btn-secondary" type="button" class="btn">Preview diff</button>
+            <button id="demo-btn-ghost" type="button" class="btn btn-ghost">Dismiss</button>
+            <button id="demo-btn-disabled" type="button" class="btn" disabled>Locked</button>
+          </div>
+          <div class="comp-row">
+            <div class="segmented" role="group" aria-label="View density">
+              <button type="button" aria-pressed="true">Compact</button>
+              <button type="button" aria-pressed="false">Default</button>
+              <button type="button" aria-pressed="false">Spacious</button>
+            </div>
+            <span class="pill pill-ok">Live</span>
+            <span class="pill pill-warn">Pending</span>
+          </div>
+        </div>
+
+        <div id="comp-surfaces" class="comp-block" data-ac-part="components/surfaces" data-ac-label="Radii and Hairline Depth">
+          <p class="rule-label" style="margin:0">Corners &amp; Surface Hierarchy (Zero Shadow)</p>
+          <div class="depth-tiles">
+            <div class="depth-tile" style="background:var(--taste-ground);border-radius:6px;">
+              <strong style="color:var(--taste-ink)">6px</strong>
+              <span>Controls</span>
+            </div>
+            <div class="depth-tile" style="background:var(--taste-surface);border-radius:10px;">
+              <strong style="color:var(--taste-ink)">10px</strong>
+              <span>Panels</span>
+            </div>
+            <div class="depth-tile" style="background:var(--taste-elevated);border-color:var(--taste-line-strong);border-radius:10px;">
+              <strong style="color:var(--taste-ink)">18% α</strong>
+              <span>Active edge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section id="piece-motion" class="piece" data-ac-part="motion" data-ac-label="Motion Timing">
+        <div class="piece-bar">
+          <h2 class="piece-title">Motion · Restrained transitions <span class="piece-tag">120ms · max 3px</span></h2>
+          <button id="btn-toggle-motion" type="button" class="btn" style="padding:5px 10px;font-size:12px;">Pause</button>
+        </div>
+        <div class="piece-body">
+          <div id="motion-stage" class="motion-stage">
+            <div class="motion-box">
+              <div class="motion-track">
+                <span class="piece-tag">Color-only hover</span>
+                <span class="motion-chip">Inspect</span>
+              </div>
+              <span class="piece-tag">120ms ease-out · border + ink only</span>
+            </div>
+            <div class="motion-box">
+              <div class="motion-track">
+                <span class="piece-tag">Micro-lift focus</span>
+                <span class="motion-lift">Ready</span>
+              </div>
+              <span class="piece-tag">translateY(-3px) · respects reduced-motion</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="piece-application" class="piece" data-ac-part="application" data-ac-label="Application — Deploy Approval Card">
+        <div class="piece-bar">
+          <h2 class="piece-title">Application · New component from rules <span class="piece-tag">proves taste generalizes</span></h2>
+        </div>
+        <div class="piece-body">
+          <article id="app-deploy-card" class="app-card">
+            <div class="app-top">
+              <div>
+                <p class="eyebrow" style="margin-bottom:4px;">Production Gate · us-east-1</p>
+                <div style="font-size:17px;font-weight:500;letter-spacing:-0.015em;">Release v2.4.18 awaiting sign-off</div>
+              </div>
+              <span id="deploy-badge" class="pill pill-warn">Awaiting</span>
+            </div>
+            <div class="app-metrics">
+              <div>
+                <div class="app-metric-label">Bundle delta</div>
+                <div class="app-metric-val">-4.2 kB</div>
+              </div>
+              <div>
+                <div class="app-metric-label">P95 latency</div>
+                <div class="app-metric-val">42 ms</div>
+              </div>
+              <div>
+                <div class="app-metric-label">Checks</div>
+                <div class="app-metric-val" style="color:var(--taste-ok)">14 / 14</div>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span class="piece-tag">commit 9f3a1c2 · 2m ago</span>
+              <div class="comp-row">
+                <button id="btn-app-approve" type="button" class="btn btn-primary">Approve deploy</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ROOT_CSS = `:root {
+  --taste-ground: #0b0b0c;
+  --taste-surface: #121214;
+  --taste-elevated: #19191d;
+  --taste-ink: #ededed;
+  --taste-ink-soft: #a1a1aa;
+  --taste-ink-muted: #8e8e98;
+  --taste-line: rgba(255, 255, 255, 0.09);
+  --taste-line-strong: rgba(255, 255, 255, 0.18);
+  --taste-accent: #5e6ad2;
+  --taste-accent-ink: #99a2ff;
+  --taste-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --taste-mono: "JetBrains Mono", ui-monospace, monospace;
+  --taste-radius-control: 6px;
+  --taste-radius-panel: 10px;
+  --taste-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}`;
+
+    const DESIGN_MD = `# Obsidian DevTool — Design Language
+
+Feels: Dense and technical; near-black ground, crisp 1px hairlines, restrained indigo accent, motion you barely notice.
+
+## Rules
+- Ink #ededed / #a1a1aa / #8e8e98 on #0b0b0c ground; panels #121214; never pure #ffffff body text
+- Headings weight 500 at -0.025em tracking; body 15/24 weight 400; never weights above 500
+- Hairlines 1px white at 9% alpha (18% on focus/interactive), never opaque grey borders
+- Radius 6px on controls and inputs, 10px on panels and shells; zero drop shadows on dark
+- Hover transitions 120ms cubic-bezier(0.16,1,0.3,1), color-only; max vertical shift 3px
+
+## Avoid
+- Saturated accents outside primary CTA/focus
+- Blurred glow outlines or drop shadows on dark surfaces
+- Font weights above 500
+`;
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-open");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-open"), 2000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Copied " + label);
+      } catch {
+        showToast("Copy unavailable in this context");
+      }
+    }
+
+    document.getElementById("btn-copy-css").addEventListener("click", () => copyText(ROOT_CSS, ":root CSS tokens"));
+    document.getElementById("btn-copy-md").addEventListener("click", () => copyText(DESIGN_MD, "DESIGN.md spec"));
+
+    document.querySelectorAll(".swatch-item").forEach((el) => {
+      el.addEventListener("click", () => copyText(el.dataset.copy, el.dataset.copy));
+    });
+
+    const filterInput = document.getElementById("cmd-filter");
+    const cmdItems = Array.from(document.querySelectorAll(".cmd-item"));
+    const cmdStatus = document.getElementById("cmd-status");
+
+    filterInput.addEventListener("input", () => {
+      const q = filterInput.value.trim().toLowerCase();
+      cmdItems.forEach((btn) => {
+        const match = !q || btn.dataset.search.includes(q) || btn.textContent.toLowerCase().includes(q);
+        btn.parentElement.style.display = match ? "" : "none";
+      });
+    });
+
+    cmdItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cmdItems.forEach((b) => b.setAttribute("aria-selected", "false"));
+        btn.setAttribute("aria-selected", "true");
+        const id = btn.querySelector(".cmd-id").textContent;
+        cmdStatus.textContent = "Selected: " + id;
+      });
+    });
+
+    document.querySelectorAll(".segmented button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    const motionBtn = document.getElementById("btn-toggle-motion");
+    const motionStage = document.getElementById("motion-stage");
+    motionBtn.addEventListener("click", () => {
+      const paused = motionStage.classList.toggle("is-paused");
+      motionBtn.textContent = paused ? "Play" : "Pause";
+    });
+
+    const approveBtn = document.getElementById("btn-app-approve");
+    const deployBadge = document.getElementById("deploy-badge");
+    approveBtn.addEventListener("click", () => {
+      const approved = deployBadge.textContent === "Approved";
+      deployBadge.textContent = approved ? "Awaiting" : "Approved";
+      deployBadge.className = approved ? "pill pill-warn" : "pill pill-ok";
+      approveBtn.textContent = approved ? "Approve deploy" : "Revert approval";
+    });
+
+    document.addEventListener("ac:goto", (e) => {
+      const part = e.detail && e.detail.part;
+      if (!part) return;
+      const target = document.querySelector(`[data-ac-part="${part}"]`) || document.querySelector(`[data-ac-part="${part.split("/")[0]}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        const piece = target.closest(".piece") || target;
+        piece.classList.add("is-targeted");
+        setTimeout(() => piece.classList.remove("is-targeted"), 1800);
+      }
+    });
+  </script>
+</body>
+</html>
