@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Precision — Tasteboard</title>
+<meta name="description" content="Linear-inspired dark technical UI on a zoomable spatial canvas powered by pre-bundled @ui-sdk/core behaviors (typeahead, keyboard navigation, drag, live announcements).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #111113;
+    --canvas-dot: rgba(255, 255, 255, 0.065);
+    --canvas-ink: #8a8a93;
+    --canvas-ink-strong: #ededed;
+    --canvas-panel: rgba(22, 22, 26, 0.94);
+    --canvas-line: rgba(255, 255, 255, 0.1);
+    --canvas-frame: #0b0b0c;
+  }
+  :root {
+    --taste-ground: #0b0b0c;
+    --taste-surface: #121214;
+    --taste-elevated: #19191d;
+    --taste-ink: #ededed;
+    --taste-ink-soft: #a1a1aa;
+    --taste-ink-muted: #8e8e98;
+    --taste-line: rgba(255, 255, 255, 0.08);
+    --taste-line-strong: rgba(255, 255, 255, 0.16);
+    --taste-accent: #5e6ad2;
+    --taste-accent-ink: #99a2ff;
+    --taste-accent-soft: rgba(94, 106, 210, 0.16);
+    --taste-ok: #4ade80;
+    --taste-warn: #fbbf24;
+    --taste-bad: #f87171;
+    --taste-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --taste-mono: "JetBrains Mono", ui-monospace, monospace;
+    --taste-radius-control: 6px;
+    --taste-radius-panel: 10px;
+    --taste-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+</style>
+<script src="canvas-ui.js"></script>
+</head>
+<body>
+<!--
+TASTE · LINEAR PRECISION (POWERED BY @UI-SDK/CORE)
+Source:   Linear-caliber keyboard-first issue workspace → spatial design board · captured 2026-12-08
+Feels:    Surgical, dark, keyboard-first; near-black #0b0b0c ground, 1px specular hairlines, restrained #5e6ad2 indigo focus, WAI-ARIA typeahead & 120ms transitions.
+Rules:    - Ink #ededed / #a1a1aa / #8e8e98 on #0b0b0c ground; panels #121214; never pure #ffffff body text
+          - Headings weight 500 at -0.025em tracking; body 14/22 weight 400; never weights above 500
+          - Hairlines 1px white at 8% alpha (16% interactive) + top-edge specular highlight; zero drop shadows
+          - Radius 6px on controls and rows, 10px on panels; status icons carry hue, rows stay monochrome
+          - Interactions powered by @ui-sdk/core: WAI-ARIA typeahead, arrow-key focus, 120ms ease-out transitions
+Swaps:    Inter + JetBrains Mono (open license Google Fonts)
+Avoid:    Blurred glow outlines, heavy drop shadows on dark, bold 700 weights, saturated row fills
+-->
+
+<template id="signature" data-name="Signature · Linear issue list (@ui-sdk/core typeahead + status)" data-w="780">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .shell {
+      position: relative;
+      background:
+        radial-gradient(560px 220px at 50% -15%, rgba(94, 106, 210, 0.2), transparent 70%),
+        var(--taste-ground);
+      padding: 20px;
+    }
+    .win {
+      border: 1px solid var(--taste-line-strong);
+      border-radius: 10px;
+      background: #0e0e11;
+      overflow: hidden;
+      position: relative;
+    }
+    .win::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 8%, rgba(255,255,255,0.28) 50%, transparent 92%);
+      pointer-events: none;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--taste-line);
+      background: #121215;
+      gap: 10px;
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--taste-ink-soft);
+      font: 500 12px/1 var(--taste-sans);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab[aria-pressed="true"] {
+      background: rgba(255,255,255,0.07);
+      border-color: var(--taste-line);
+      color: var(--taste-ink);
+    }
+    .hint {
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      color: var(--taste-accent-ink);
+      background: var(--taste-accent-soft);
+      border: 1px solid rgba(153,162,255,0.26);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .list { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+    .row {
+      display: grid;
+      grid-template-columns: 26px 74px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      outline: none;
+      transition: background 120ms var(--taste-ease), border-color 120ms var(--taste-ease);
+    }
+    .row:hover { background: rgba(255,255,255,0.04); }
+    .row:focus-visible, .row[aria-selected="true"] {
+      background: rgba(94,106,210,0.12);
+      border-color: rgba(153,162,255,0.34);
+    }
+    .status-btn {
+      all: unset;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .status-btn:hover { background: rgba(255,255,255,0.08); }
+    .id { font-family: var(--taste-mono); font-size: 12px; color: var(--taste-ink-muted); }
+    .title { font-size: 13.5px; font-weight: 500; color: var(--taste-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prio-btn {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-elevated);
+      color: var(--taste-ink-soft);
+      font: 500 11px/1 var(--taste-mono);
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .prio-btn:hover { border-color: var(--taste-line-strong); color: var(--taste-ink); }
+    .prio-urgent { color: var(--taste-bad); border-color: rgba(248,113,113,0.32); }
+    .prio-high { color: var(--taste-warn); border-color: rgba(251,191,36,0.32); }
+    .tag {
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      color: var(--taste-ink-muted);
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--taste-line);
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      border-top: 1px solid var(--taste-line);
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      color: var(--taste-ink-muted);
+      background: #111114;
+    }
+  </style>
+  <div class="shell">
+    <div class="win">
+      <div class="top">
+        <div class="tabs" role="group" aria-label="Filter issues">
+          <button type="button" class="tab" data-filter="all" aria-pressed="true">All (5)</button>
+          <button type="button" class="tab" data-filter="progress" aria-pressed="false">In Progress</button>
+          <button type="button" class="tab" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <span class="hint">Click list + type letters (ui-sdk typeahead)</span>
+      </div>
+      <ul id="issue-list" class="list" role="listbox" aria-label="Issues"></ul>
+      <div class="foot">
+        <span id="status-line">Click status icon to cycle · ↑↓ navigate · type to jump</span>
+        <span>@ui-sdk/core</span>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup("signature", (root, ui) => {
+    const STATUS = ["backlog", "progress", "done"];
+    const PRIOS = ["Urgent", "High", "Medium", "Low"];
+    const data = [
+      { id: "LIN-401", title: "Edge cache invalidation on artifact publish", status: "progress", prio: "Urgent", tag: "Infra" },
+      { id: "LIN-408", title: "Adaptive currentColor hairline in inline editor", status: "progress", prio: "High", tag: "Editor" },
+      { id: "LIN-412", title: "Typeahead focus jump inside Shadow DOM canvas", status: "done", prio: "High", tag: "UI SDK" },
+      { id: "LIN-419", title: "Dark luminance ladder contrast verification", status: "backlog", prio: "Medium", tag: "Design" },
+      { id: "LIN-424", title: "One-click DESIGN.md & :root CSS token export", status: "done", prio: "Low", tag: "CLI" }
+    ];
+    let filter = "all";
+    let selected = 0;
+    const listEl = root.getElementById("issue-list");
+    const statusLine = root.getElementById("status-line");
+    const typeahead = ui.createTypeahead(600);
+
+    const iconFor = (st) => {
+      if (st === "done") return '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="rgba(74,222,128,0.16)" stroke="#4ade80" stroke-width="1.3"/><path d="M5.2 8.2l1.8 1.9 3.8-4.2" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      if (st === "progress") return '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#fbbf24" stroke-width="1.3"/><path d="M8 3.5 A4.5 4.5 0 0 1 8 12.5 Z" fill="#fbbf24"/></svg>';
+      return '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#8e8e98" stroke-width="1.3" stroke-dasharray="2.2 2.2"/></svg>';
+    };
+
+    function visible() {
+      return filter === "all" ? data : data.filter((d) => d.status === filter);
+    }
+
+    function render(focusIdx = -1) {
+      const rows = visible();
+      if (selected >= rows.length) selected = Math.max(0, rows.length - 1);
+      listEl.innerHTML = "";
+      rows.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "row";
+        li.tabIndex = idx === selected ? 0 : -1;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", String(idx === selected));
+        li.setAttribute("aria-label", item.title);
+
+        const stBtn = document.createElement("button");
+        stBtn.type = "button";
+        stBtn.className = "status-btn";
+        stBtn.title = "Cycle status (" + item.status + ")";
+        stBtn.innerHTML = iconFor(item.status);
+        stBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          item.status = STATUS[(STATUS.indexOf(item.status) + 1) % STATUS.length];
+          ui.announce(`${item.id} moved to ${item.status}`);
+          statusLine.textContent = `${item.id} → ${item.status}`;
+          render(idx);
+        });
+
+        const idSpan = document.createElement("span");
+        idSpan.className = "id";
+        idSpan.textContent = item.id;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "title";
+        titleSpan.textContent = item.title;
+
+        const prioBtn = document.createElement("button");
+        prioBtn.type = "button";
+        prioBtn.className = "prio-btn" + (item.prio === "Urgent" ? " prio-urgent" : item.prio === "High" ? " prio-high" : "");
+        prioBtn.textContent = item.prio;
+        prioBtn.title = "Cycle priority";
+        prioBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          item.prio = PRIOS[(PRIOS.indexOf(item.prio) + 1) % PRIOS.length];
+          ui.announce(`${item.id} priority set to ${item.prio}`);
+          statusLine.textContent = `${item.id} priority → ${item.prio}`;
+          render(idx);
+        });
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "tag";
+        tagSpan.textContent = item.tag;
+
+        li.append(stBtn, idSpan, titleSpan, prioBtn, tagSpan);
+        li.addEventListener("click", () => {
+          selected = idx;
+          statusLine.textContent = `Selected ${item.id} · ${item.title}`;
+          render(idx);
+        });
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selected = (idx + 1) % rows.length;
+            render(selected);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selected = (idx - 1 + rows.length) % rows.length;
+            render(selected);
+          } else if (ui.isTypeaheadKey(e)) {
+            const labels = rows.map((r) => r.title);
+            const match = typeahead(e.key, labels, idx);
+            if (match !== -1) {
+              e.preventDefault();
+              selected = match;
+              statusLine.textContent = `Typeahead → ${rows[match].id}`;
+              render(match);
+            }
+          }
+        });
+        listEl.append(li);
+      });
+      if (focusIdx >= 0 && listEl.children[focusIdx]) {
+        listEl.children[focusIdx].focus();
+      }
+    }
+
+    root.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        filter = btn.dataset.filter;
+        selected = 0;
+        render();
+      });
+    });
+
+    render();
+  });
+</script>
+
+<template id="palette" data-name="Palette · obsidian ramp & 1px hairlines" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .strip { display: flex; height: 54px; border-radius: 6px; overflow: hidden; border: 1px solid var(--taste-line); }
+    .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: stretch; }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .k {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      color: var(--taste-ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.16); flex-shrink: 0; }
+    .ramp {
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: 6px;
+      padding: 10px;
+    }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:56;background:#0b0b0c"></div>
+      <div style="flex:24;background:#121214"></div>
+      <div style="flex:10;background:#19191d"></div>
+      <div style="flex:6;background:#ededed"></div>
+      <div style="flex:4;background:#5e6ad2"></div>
+    </div>
+    <div class="grid">
+      <div class="keys">
+        <div class="k"><span class="dot" style="background:#0b0b0c"></span>#0b0b0c · 56%</div>
+        <div class="k"><span class="dot" style="background:#121214"></span>#121214 · 24%</div>
+        <div class="k"><span class="dot" style="background:#ededed"></span>#ededed · 17.5:1</div>
+        <div class="k"><span class="dot" style="background:#5e6ad2"></span>#5e6ad2 · Focus</div>
+      </div>
+      <div class="ramp">
+        <svg viewBox="0 0 220 82" style="width:100%;height:auto;display:block;" role="img" aria-label="Perceptual lightness curve L4 to L93">
+          <path d="M16 68 L62 64 L108 58 L154 34 L202 14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <circle cx="16" cy="68" r="4" fill="#0b0b0c" stroke="#8e8e98" stroke-width="1.5"/>
+          <circle cx="62" cy="64" r="4" fill="#121214" stroke="#8e8e98" stroke-width="1.5"/>
+          <circle cx="108" cy="58" r="4" fill="#19191d" stroke="#a1a1aa" stroke-width="1.5"/>
+          <circle cx="154" cy="34" r="4" fill="#5e6ad2" stroke="#99a2ff" stroke-width="1.5"/>
+          <circle cx="202" cy="14" r="4" fill="#ededed" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="10" y="80" fill="#8e8e98" font-family="JetBrains Mono, monospace" font-size="8">L4</text>
+          <text x="142" y="80" fill="#99a2ff" font-family="JetBrains Mono, monospace" font-size="8">L48</text>
+          <text x="192" y="80" fill="#ededed" font-family="JetBrains Mono, monospace" font-size="8">L93</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · Inter 400/500 & JetBrains Mono" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 22px; display: flex; flex-direction: column; }
+    .row { padding: 12px 0; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: none; padding-top: 0; }
+    .spec { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-muted); margin-bottom: 4px; }
+  </style>
+  <div class="wrap">
+    <div class="row">
+      <div class="spec">display · 500 · 34/38 · -0.025em</div>
+      <div style="font-size:34px;line-height:38px;font-weight:500;letter-spacing:-0.025em;">Purpose-built for speed</div>
+    </div>
+    <div class="row">
+      <div class="spec">heading · 500 · 18/24 · -0.015em</div>
+      <div style="font-size:18px;line-height:24px;font-weight:500;letter-spacing:-0.015em;">Cycle 18 — Release readiness</div>
+    </div>
+    <div class="row">
+      <div class="spec">body · 400 · 14/22 · -0.01em</div>
+      <div style="font-size:14px;line-height:22px;color:var(--taste-ink-soft);letter-spacing:-0.01em;">Keyboard-first triage keeps every action within two keystrokes, with 1px hairlines replacing heavy card frames.</div>
+    </div>
+    <div class="row">
+      <div class="spec">mono · 400 · 11/16 · +0.02em</div>
+      <div style="font-family:var(--taste-mono);font-size:11px;line-height:16px;color:var(--taste-ink-muted);letter-spacing:0.02em;">LIN-401 · UPDATED 2M AGO · P95 42MS</div>
+    </div>
+  </div>
+</template>
+
+<template id="motion" data-name="Motion · 120ms ease-out curve & specular hover" data-w="580">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 20px; display: grid; grid-template-columns: 168px 1fr; gap: 16px; align-items: center; }
+    .box { border: 1px solid var(--taste-line); background: var(--taste-ground); border-radius: 6px; padding: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .track {
+      height: 48px;
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      border-radius: 6px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      color: var(--taste-ink-muted);
+    }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-elevated);
+      font-family: var(--taste-sans);
+      font-size: 12px;
+      font-weight: 500;
+      animation: pulse 2.6s var(--taste-ease) infinite;
+    }
+    .dot { animation: trace 2.6s var(--taste-ease) infinite; }
+    .is-paused .chip, .is-paused .dot { animation-play-state: paused; }
+    .toggle {
+      align-self: flex-start;
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-elevated);
+      color: var(--taste-ink);
+      font: 500 12px/1 var(--taste-sans);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    @keyframes pulse {
+      0%, 20%, 100% { background: #19191d; border-color: rgba(255,255,255,0.12); color: #a1a1aa; }
+      45%, 70% { background: #23232a; border-color: rgba(153,162,255,0.45); color: #ededed; }
+    }
+    @keyframes trace {
+      0%, 20% { transform: translate(0, 0); }
+      55%, 80% { transform: translate(110px, -110px); }
+      100% { transform: translate(0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chip, .dot { animation: none; transform: none; }
+    }
+  </style>
+  <div id="stage" class="wrap">
+    <div class="box">
+      <svg viewBox="0 0 150 150" style="width:100%;height:auto;display:block;" role="img" aria-label="cubic-bezier(0.16, 1, 0.3, 1) easing curve">
+        <rect x="20" y="20" width="110" height="110" fill="none" stroke="rgba(255,255,255,0.08)"/>
+        <line x1="20" y1="130" x2="130" y2="20" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"/>
+        <line x1="20" y1="130" x2="37.6" y2="20" stroke="rgba(153,162,255,0.45)"/>
+        <line x1="130" y1="20" x2="53" y2="20" stroke="rgba(153,162,255,0.45)"/>
+        <circle cx="37.6" cy="20" r="2.8" fill="#99a2ff"/>
+        <circle cx="53" cy="20" r="2.8" fill="#99a2ff"/>
+        <path d="M20 130 C 37.6 20, 53 20, 130 20" fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round"/>
+        <circle class="dot" cx="20" cy="130" r="4" fill="#4ade80"/>
+      </svg>
+    </div>
+    <div class="stack">
+      <div class="track"><span>120ms color-only hover</span><span class="chip">Triage</span></div>
+      <div class="track"><span>cubic-bezier(0.16,1,0.3,1)</span><span style="color:#99a2ff">Zero bounce</span></div>
+      <button id="pause" type="button" class="toggle">Pause motion</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup("motion", (root) => {
+    const stage = root.getElementById("stage");
+    const btn = root.getElementById("pause");
+    btn.addEventListener("click", () => {
+      const p = stage.classList.toggle("is-paused");
+      btn.textContent = p ? "Play motion" : "Pause motion";
+    });
+  });
+</script>
+
+<template id="application" data-name="Application · interactive triage queue (@ui-sdk/core)" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card {
+      margin: 20px;
+      border: 1px solid var(--taste-line-strong);
+      border-radius: 10px;
+      background:
+        radial-gradient(320px 120px at 90% 0%, rgba(94,106,210,0.14), transparent 70%),
+        var(--taste-ground);
+      overflow: hidden;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--taste-line);
+    }
+    .head h3 { margin: 0; font-size: 14px; font-weight: 500; }
+    .count { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-accent-ink); }
+    .items { display: flex; flex-direction: column; }
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-top: 1px solid var(--taste-line);
+      transition: opacity 160ms var(--taste-ease), transform 160ms var(--taste-ease);
+    }
+    .q-row:first-child { border-top: none; }
+    .q-title { font-size: 13px; font-weight: 500; color: var(--taste-ink); }
+    .q-meta { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-muted); margin-top: 2px; }
+    .actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn {
+      border: 1px solid var(--taste-line-strong);
+      background: var(--taste-elevated);
+      color: var(--taste-ink);
+      font: 500 12px/1 var(--taste-sans);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #24242b; }
+    .btn-acc { background: var(--taste-accent); border-color: transparent; color: #fff; }
+    .btn-acc:hover { background: #6c77de; }
+    .empty { padding: 24px 16px; text-align: center; font-size: 13px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="card">
+    <div class="head">
+      <h3>Incoming Triage</h3>
+      <span id="q-count" class="count">3 pending</span>
+    </div>
+    <div id="q-list" class="items"></div>
+  </div>
+</template>
+<script>
+  taste.setup("application", (root, ui) => {
+    const initial = [
+      { id: "TRG-19", title: "Pin comment anchor drifts on 200% canvas zoom", meta: "Reported by Maya · 4m ago" },
+      { id: "TRG-21", title: "Support Shift+Arrow multi-select in board list", meta: "Reported by Ken · 12m ago" },
+      { id: "TRG-24", title: "Export Figma variables JSON alongside CSS", meta: "Reported by Alex · 28m ago" }
+    ];
+    let queue = [...initial];
+    const list = root.getElementById("q-list");
+    const count = root.getElementById("q-count");
+
+    function render() {
+      count.textContent = queue.length ? `${queue.length} pending` : "Inbox zero ✓";
+      list.innerHTML = "";
+      if (!queue.length) {
+        const d = document.createElement("div");
+        d.className = "empty";
+        d.innerHTML = 'All caught up. <button type="button" class="btn" style="margin-left:8px;">Reset queue</button>';
+        d.querySelector("button").addEventListener("click", () => { queue = [...initial]; render(); });
+        list.append(d);
+        return;
+      }
+      queue.forEach((item, i) => {
+        const row = document.createElement("div");
+        row.className = "q-row";
+        row.innerHTML = `<div><div class="q-title">${item.title}</div><div class="q-meta">${item.id} · ${item.meta}</div></div><div class="actions"><button type="button" class="btn btn-acc">Accept</button><button type="button" class="btn">Snooze</button></div>`;
+        const [acc, snz] = row.querySelectorAll("button");
+        acc.addEventListener("click", () => {
+          ui.announce(`Accepted ${item.id}`);
+          queue.splice(i, 1);
+          render();
+        });
+        snz.addEventListener("click", () => {
+          ui.announce(`Snoozed ${item.id}`);
+          const [moved] = queue.splice(i, 1);
+          queue.push(moved);
+          render();
+        });
+        list.append(row);
+      });
+    }
+    render();
+  });
+</script>
+</body>
+</html>
