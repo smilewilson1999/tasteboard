@@ -2,9 +2,9 @@
 
 <div align="center">
 
-Drop a URL, screenshot, or `extract-taste` canvas. Your agent turns its design language into a live, interactive design board—and your team reviews every token, component, and motion on [artifact.cafe](https://artifact.cafe), no account needed.
+Drop any visual reference—a website, an album cover, a screenshot, or an `extract-taste` canvas. Your agent rebuilds its design language on a zoomable spatial canvas, and your team reviews every piece on [artifact.cafe](https://artifact.cafe), no account needed.
 
-[![License](https://img.shields.io/github/license/smilewilson1999/tasteboard?color=5E6AD2&labelColor=121214)](LICENSE) [![Agent skill](https://img.shields.io/badge/agent-skill-5E6AD2&labelColor=121214)](https://agentskills.io) [![Review on artifact.cafe](https://img.shields.io/badge/review-artifact.cafe-5E6AD2&labelColor=121214)](https://artifact.cafe)
+[![License](https://img.shields.io/github/license/smilewilson1999/tasteboard?color=F58B57&labelColor=141311)](LICENSE) [![Agent skill](https://img.shields.io/badge/agent-skill-F58B57&labelColor=141311)](https://agentskills.io) [![Review on artifact.cafe](https://img.shields.io/badge/review-artifact.cafe-F58B57&labelColor=141311)](https://artifact.cafe)
 
 </div>
 
@@ -16,34 +16,32 @@ npx skills add smilewilson1999/tasteboard --skill tasteboard
 
 Works with Claude Code, Codex, Cursor, and [any agent that supports skills](https://agentskills.io). Then ask:
 
-> *"Build a tasteboard from this site/screenshot and publish it to artifact.cafe so my team can review the direction before we code."*
+> *"Extract the design language from this site / album cover into a tasteboard and publish it to artifact.cafe so my team can review it before we code."*
 
-**Try it live:** [Obsidian DevTool — Tasteboard](https://artifact.cafe/a/obsidian-devtool-tasteboard-cz8gnq) — click any swatch, type scale row, command palette item, or motion demo and leave a review note. No account needed.
+## Try it live on artifact.cafe
 
-## Why tasteboard?
+No account needed—drag to pan, scroll/pinch to zoom (`1` to fit), click any component or audio scrubber, copy `:root` CSS / `DESIGN.md` from the bottom-right toolbar, or pin a review comment onto any piece:
 
-Tools like [`extract-taste`](https://github.com/ibelick/skills) are great for studying a visual reference locally with your agent. **tasteboard** closes the team loop:
+- **[Tangerine Brutalist — Album Cover → Live UI (Spatial Canvas)](https://artifact.cafe/a/tangerine-brutalist-tasteboard-h0nyci)** — brutalist orange print aesthetic translated into stacked display type, print grain marks, 0ms instant-invert buttons, a live tape scrubber, and a vinyl release ticket.
+- **[Obsidian DevTool — Dark Technical UI](https://artifact.cafe/a/obsidian-devtool-tasteboard-cz8gnq)** — dense near-black technical interface with specular hairlines, luminance ladder, layout redlines, and cubic-bezier motion curve.
 
-- **One self-contained HTML file.** No external `canvas.js` folder, no build step—publish straight to [artifact.cafe](https://artifact.cafe) or open locally.
-- **Native review anchors (`data-ac-part`).** Every palette swatch, font specimen, type scale row, component state, and motion demo is semantically anchored so reviewers can pin comments to exact pieces, and your agent iterates v2 from the threads.
-- **Share-safe by default.** Rebuilds every visual in real code (HTML/CSS/SVG) without bundling copyrighted reference screenshots (`source.*`), so you can share links publicly with teammates or clients.
-- **Compatible with `extract-taste`.** Already have a `taste/<slug>/index.html`? Point `tasteboard` at it to turn your local study into a review-ready team board.
-- **Ship from the approved spec.** Every board includes one-click **Copy `:root` CSS** and **Copy `DESIGN.md`** buttons so coding agents can build directly from the approved direction.
+## Built on `extract-taste`, made for team review
 
-## What's on a tasteboard
+Inspired by and compatible with [`extract-taste`](https://github.com/ibelick/skills/tree/main/skills/extract-taste) by Julien Thibeaut (MIT). **tasteboard** keeps the same `<template id="..." data-name="..." data-w="...">` + infinite spatial canvas workflow—and adds the missing team collaboration layer:
 
-1. **Header & Rules** — `Feels`, 3–6 quantified one-line rules, font swaps, `Avoid` guardrails, and one-click `:root` CSS / `DESIGN.md` export.
-2. **Palette** — Proportional color share strip, clickable hex swatches, and verified AA contrast (≥ 4.5:1).
-3. **Fonts & Type scale** — Live specimens at exact sizes, weights, line-heights, and tracking.
-4. **Signature** — The defining interaction or visual moment rebuilt live in code.
-5. **Components & Surfaces** — Interactive buttons, controls, and corner/hairline depth tiles with real `:hover`, `:active`, and `:focus-visible` states.
-6. **Motion** — Restrained looping transitions with a Pause/Play toggle and `prefers-reduced-motion` support.
-7. **Application** — A brand-new component built strictly from the extracted rules to prove the design language generalizes.
+- **Infinite spatial canvas.** Pan, zoom, drag pieces by their handle, click piece names to copy, press `1` to fit all, and open `?solo=<id>` for 1:1 screenshots.
+- **Native Artifact Cafe review anchors.** Every piece mounts with `data-ac-part="<id>"` and `data-ac-label`, and listens to `ac:goto` to smoothly pan and zoom the canvas straight to any commented piece.
+- **One-click spec handoff.** Built-in **CSS** and **Spec** buttons in the canvas toolbar copy the `:root` token block and `DESIGN.md` rules straight to your clipboard.
+- **Share-safe by default.** Rebuilds every specimen in real HTML/CSS/SVG without bundling copyrighted reference photos (`source.*`), so links are safe to share with teammates, clients, or on X.
+- **Drop-in `extract-taste` compatibility.** Swap `taste/<slug>/canvas.js` with `skills/tasteboard/canvas/canvas.js`, remove `source.*`, and publish straight to `artifact.cafe`.
 
 ## Examples
 
-- [`examples/obsidian-devtool/index.html`](examples/obsidian-devtool/index.html) — Dense dark technical UI ([live on artifact.cafe](https://artifact.cafe/a/obsidian-devtool-tasteboard-cz8gnq))
+- [`examples/tangerine-brutalist/`](examples/tangerine-brutalist/) — Spatial canvas demo ([live on artifact.cafe](https://artifact.cafe/a/tangerine-brutalist-tasteboard-h0nyci))
+- [`examples/obsidian-devtool/`](examples/obsidian-devtool/) — Dark DevTool spec board ([live on artifact.cafe](https://artifact.cafe/a/obsidian-devtool-tasteboard-cz8gnq))
 
-## License
+## Credits & License
+
+Spatial canvas pattern and `<template>` format inspired by [`ibelick/skills`](https://github.com/ibelick/skills) (`extract-taste`, MIT License, Copyright (c) 2026 Julien Thibeaut).
 
 [MIT](LICENSE)

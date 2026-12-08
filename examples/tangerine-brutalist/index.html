@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangerine Brutalist — Tasteboard</title>
+<meta name="description" content="Brutalist orange print & album-cover design language extracted onto a zoomable, review-ready spatial canvas for artifact.cafe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #e5e3dc;
+    --canvas-ink: #5c5a54;
+    --canvas-ink-strong: #141311;
+    --canvas-panel: rgba(250, 248, 242, 0.94);
+    --canvas-line: rgba(20, 19, 17, 0.14);
+  }
+  :root {
+    --taste-ground: #f58b57;
+    --taste-paper: #f5f2eb;
+    --taste-ink: #0c0b0a;
+    --taste-ink-soft: #2e2925;
+    --taste-accent: #d9381e;
+    --taste-line: #0c0b0a;
+    --taste-display: "Archivo Black", Impact, sans-serif;
+    --taste-sans: "Space Grotesk", system-ui, sans-serif;
+    --taste-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --taste-radius: 0px;
+    --taste-border: 2px solid #0c0b0a;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · TANGERINE BRUTALIST
+Source:   Brutalist orange editorial album cover → translated into live UI · captured 2026-12-08
+Feels:    Raw, loud, print-first; saturated tangerine field, stacked condensed black type, zero border-radius, instant state flips with zero easing.
+Rules:    - 66% tangerine ground #f58b57 with pure jet ink #0c0b0a; paper cards #f5f2eb; vermilion #d9381e for live tags only
+          - Display headlines Archivo Black uppercase 56/50 tracking -0.04em; mono metadata 11/16 tracking +0.08em
+          - Zero border-radius (0px) everywhere; hard 2px solid #0c0b0a rules replace drop shadows and soft borders
+          - Asymmetric tension: inset imagery sits off-grid over repeated type columns with ≥ 60% open orange field
+          - Zero transition duration (0ms): hover states snap to inverted #0c0b0a fill with #f58b57 ink immediately
+Swaps:    Helvetica Neue Bold Condensed → Archivo Black + Space Grotesk (open license Google Fonts)
+Avoid:    Rounded corners, drop shadows, soft grey borders, smooth fade animations, centered symmetrical grids
+-->
+
+<template id="signature" data-name="Signature · stacked brutalist cover & collage insets" data-w="760">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .poster {
+      position: relative;
+      background: var(--taste-ground);
+      padding: 28px 28px 30px;
+      overflow: hidden;
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 14px;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: multiply;
+    }
+    .stack {
+      font-family: var(--taste-display);
+      font-size: 38px;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+    .stack-left { grid-column: 1 / 2; grid-row: 1 / 2; padding-top: 6px; }
+    .stack-mid { grid-column: 1 / 3; grid-row: 2 / 3; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .stack-right { grid-column: 2 / 3; grid-row: 3 / 4; text-align: right; align-self: end; }
+    .micro {
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid var(--taste-ink);
+      padding-top: 6px;
+      margin-top: 10px;
+    }
+    .inset-a {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      justify-self: end;
+      width: 248px;
+      border: 2px solid var(--taste-ink);
+      background: #1a1614;
+      z-index: 2;
+      transform: translateY(10px);
+    }
+    .inset-b {
+      grid-column: 1 / 2;
+      grid-row: 3 / 4;
+      width: 274px;
+      border: 2px solid var(--taste-ink);
+      background: #141210;
+      z-index: 2;
+    }
+    .inset-cap {
+      background: var(--taste-ink);
+      color: var(--taste-ground);
+      font-family: var(--taste-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+  <div class="poster">
+    <svg class="grain" width="100%" height="100%" aria-hidden="true">
+      <filter id="g1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+      <rect width="100%" height="100%" filter="url(#g1)"/>
+    </svg>
+
+    <div class="stack stack-left">
+      THE SOUND OF<br>THE SOUND OF<br>THE SOUND OF<br>STUDIO 04
+    </div>
+
+    <figure class="inset-a" style="margin:0">
+      <svg viewBox="0 0 248 148" style="width:100%;height:auto;display:block;" role="img" aria-label="Drawn duotone brutalist concrete stairwell silhouette">
+        <defs>
+          <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f2c49b"/>
+            <stop offset="100%" stop-color="#c96b38"/>
+          </linearGradient>
+        </defs>
+        <rect width="248" height="148" fill="url(#skyA)"/>
+        <polygon points="0,148 0,34 118,34 118,148" fill="#181412"/>
+        <polygon points="118,58 248,22 248,148 118,148" fill="#2b211c"/>
+        <polygon points="146,148 146,74 220,56 220,148" fill="#0c0b0a"/>
+        <rect x="22" y="54" width="68" height="10" fill="#f58b57"/>
+        <rect x="22" y="76" width="68" height="10" fill="#f58b57"/>
+        <rect x="22" y="98" width="68" height="10" fill="#f58b57"/>
+        <circle cx="196" cy="36" r="10" fill="#f5f2eb" opacity="0.85"/>
+      </svg>
+      <figcaption class="inset-cap"><span>FIG. 01 · CONCRETE</span><span>35MM</span></figcaption>
+    </figure>
+
+    <div class="stack stack-mid">
+      <div style="font-size:26px;line-height:1;">ANALOG / DIGITAL<br>ANALOG / DIGITAL<br>ANALOG / DIGITAL</div>
+      <div style="font-size:26px;line-height:1;text-align:right;">SIDE A / SIDE B<br>SIDE A / SIDE B</div>
+    </div>
+
+    <figure class="inset-b" style="margin:0">
+      <svg viewBox="0 0 274 148" style="width:100%;height:auto;display:block;" role="img" aria-label="Drawn duotone horizon and analog synthesizer console">
+        <defs>
+          <linearGradient id="skyB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f58b57"/>
+            <stop offset="55%" stop-color="#d9381e"/>
+            <stop offset="100%" stop-color="#181210"/>
+          </linearGradient>
+        </defs>
+        <rect width="274" height="148" fill="url(#skyB)"/>
+        <rect x="0" y="92" width="274" height="56" fill="#0c0b0a"/>
+        <rect x="20" y="104" width="12" height="30" fill="#f58b57"/>
+        <rect x="42" y="114" width="12" height="20" fill="#f5f2eb"/>
+        <rect x="64" y="98" width="12" height="36" fill="#f58b57"/>
+        <rect x="86" y="108" width="12" height="26" fill="#f5f2eb"/>
+        <rect x="122" y="106" width="132" height="24" fill="none" stroke="#f58b57" stroke-width="2"/>
+        <path d="M130 118 L150 110 L170 124 L190 112 L210 122 L230 109 L246 118" fill="none" stroke="#f5f2eb" stroke-width="2"/>
+        <circle cx="212" cy="48" r="24" fill="#f5f2eb" opacity="0.9"/>
+      </svg>
+      <figcaption class="inset-cap"><span>FIG. 02 · MASTER TAPE</span><span>2026</span></figcaption>
+    </figure>
+
+    <div class="stack stack-right">
+      WHICH / ONE<br>WHICH / ONE
+      <div class="micro"><span>PRESSING 004</span><span>TAPE STEREO</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · tangerine field, jet ink & paper" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; }
+    .strip { display: flex; height: 112px; border: 2px solid var(--taste-ink); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .key { border-top: 2px solid var(--taste-ink); padding-top: 10px; }
+    .chip { width: 18px; height: 18px; border: 2px solid var(--taste-ink); margin-bottom: 8px; }
+    .hex { font-family: var(--taste-mono); font-size: 13px; font-weight: 500; }
+    .role { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-soft); margin-top: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:66;background:#f58b57"></div>
+      <div style="flex:22;background:#0c0b0a"></div>
+      <div style="flex:10;background:#f5f2eb"></div>
+      <div style="flex:2;background:#d9381e"></div>
+    </div>
+    <div class="keys">
+      <div class="key"><div class="chip" style="background:#f58b57"></div><div class="hex">#f58b57</div><div class="role">ground · 66%</div></div>
+      <div class="key"><div class="chip" style="background:#0c0b0a"></div><div class="hex">#0c0b0a</div><div class="role">ink / rules · 22%</div></div>
+      <div class="key"><div class="chip" style="background:#f5f2eb"></div><div class="hex">#f5f2eb</div><div class="role">paper card · 10%</div></div>
+      <div class="key"><div class="chip" style="background:#d9381e"></div><div class="hex">#d9381e</div><div class="role">live stamp · 2%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Archivo Black & IBM Plex Mono" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: end; }
+    .aa { font-family: var(--taste-display); font-size: 96px; line-height: 0.82; letter-spacing: -0.04em; }
+    .glyphs { font-family: var(--taste-display); font-size: 14px; line-height: 1.35; word-break: break-all; }
+    .rows { border-top: 2px solid var(--taste-ink); }
+    .row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(12,11,10,0.2); font-size: 18px; }
+    .row span { font-family: var(--taste-mono); font-size: 11px; color: var(--taste-ink-soft); text-transform: uppercase; }
+  </style>
+  <div class="wrap">
+    <div class="spec">
+      <div class="aa">Aa</div>
+      <div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 / # &amp;</div>
+    </div>
+    <div class="rows">
+      <div class="row" style="font-family:var(--taste-display);text-transform:uppercase">THE SOUND OF STUDIO <span>Archivo Black · Display</span></div>
+      <div class="row" style="font-family:var(--taste-sans);font-weight:700">Limited 180g Pressing <span>Space Grotesk 700 · UI</span></div>
+      <div class="row" style="font-family:var(--taste-mono);font-size:14px">SIDE A · 03:42 · 44.1KHZ <span>IBM Plex Mono · Meta</span></div>
+    </div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · poster stack to mono meta" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; }
+    .item { padding: 14px 0; border-top: 2px solid var(--taste-ink); }
+    .item:first-child { border-top: none; padding-top: 0; }
+    .meta { font-family: var(--taste-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  </style>
+  <div class="wrap">
+    <div class="item">
+      <div class="meta">display · Archivo Black · 52/46 · -0.04em</div>
+      <div style="font-family:var(--taste-display);font-size:52px;line-height:46px;letter-spacing:-0.04em;text-transform:uppercase;">STUDIO EDITION 04</div>
+    </div>
+    <div class="item">
+      <div class="meta">subhead · Space Grotesk 700 · 24/28 · -0.02em</div>
+      <div style="font-size:24px;line-height:28px;font-weight:700;letter-spacing:-0.02em;">Recorded direct to two-inch tape in Taipei</div>
+    </div>
+    <div class="item">
+      <div class="meta">body · Space Grotesk 500 · 15/22 · 0em</div>
+      <div style="font-size:15px;line-height:22px;font-weight:500;">Raw print proportions with zero rounded corners, stark black rules, and immediate binary hover inversion.</div>
+    </div>
+    <div class="item">
+      <div class="meta">mono · IBM Plex Mono 500 · 11/16 · +0.08em</div>
+      <div style="font-family:var(--taste-mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;">CAT. NO. TB-004 · 180G TANGERINE VINYL · 500 COPIES</div>
+    </div>
+  </div>
+</template>
+
+<template id="marks" data-name="Marks · print grain, 2px rules & inverted stamps" data-w="600">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-mono); }
+    .grid { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tile { border: 2px solid var(--taste-ink); height: 116px; position: relative; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .t-grain { background: var(--taste-ground); overflow: hidden; }
+    .t-grain svg { position: absolute; inset: 0; opacity: 0.2; mix-blend-mode: multiply; pointer-events: none; }
+    .t-invert { background: var(--taste-ink); color: var(--taste-ground); }
+    .t-stamp { background: var(--taste-paper); }
+    .stamp { display: inline-block; background: var(--taste-accent); color: #fff; padding: 4px 8px; font-weight: 500; align-self: flex-start; }
+    .t-corner { background: var(--taste-paper); }
+  </style>
+  <div class="grid">
+    <div class="tile t-grain">
+      <svg width="100%" height="100%" aria-hidden="true"><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#g2)"/></svg>
+      <span>01 · Paper Grain</span><span>14% multiply</span>
+    </div>
+    <div class="tile t-invert">
+      <span>02 · Hard Inversion</span><span style="font-family:var(--taste-display);font-size:20px;letter-spacing:-0.03em;">0MS SNAP</span>
+    </div>
+    <div class="tile t-stamp">
+      <span class="stamp">LIVE DROP</span><span>03 · Vermilion Stamp</span>
+    </div>
+    <div class="tile t-corner">
+      <svg viewBox="0 0 120 56" style="width:120px;height:56px;" aria-hidden="true">
+        <path d="M8 48 L8 8 L92 8" fill="none" stroke="#0c0b0a" stroke-width="3"/>
+        <rect x="8" y="8" width="14" height="14" fill="none" stroke="#d9381e" stroke-width="1.5"/>
+        <text x="28" y="34" fill="#0c0b0a" font-family="IBM Plex Mono, monospace" font-size="11">r = 0px</text>
+      </svg>
+      <span>04 · Strict 90° Corner</span>
+    </div>
+  </div>
+</template>
+
+<template id="components" data-name="Components · 0ms invert buttons & tape scrubber" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      appearance: none;
+      border: 2px solid var(--taste-ink);
+      background: var(--taste-ground);
+      color: var(--taste-ink);
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: none;
+    }
+    .btn:hover, .btn-solid {
+      background: var(--taste-ink);
+      color: var(--taste-ground);
+    }
+    .btn-solid:hover {
+      background: var(--taste-paper);
+      color: var(--taste-ink);
+    }
+    .btn:focus-visible { outline: 3px solid var(--taste-paper); outline-offset: 2px; }
+    .scrubber {
+      border: 2px solid var(--taste-ink);
+      background: var(--taste-paper);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scrub-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(28, 1fr);
+      gap: 3px;
+      height: 44px;
+      align-items: end;
+      cursor: pointer;
+    }
+    .bar {
+      background: rgba(12, 11, 10, 0.22);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .bar.is-on { background: var(--taste-ink); }
+    .bar.is-head { background: var(--taste-accent); }
+  </style>
+  <div class="wrap">
+    <div class="row">
+      <button type="button" class="btn btn-solid">Order 180g Vinyl</button>
+      <button type="button" class="btn">Listen Side A</button>
+      <button type="button" class="btn" style="background:var(--taste-paper)">Tracklist</button>
+    </div>
+    <div class="scrubber">
+      <div class="scrub-top">
+        <span>02 · CONCRETE ECHO (MASTER)</span>
+        <span id="time">01:48 / 03:42</span>
+      </div>
+      <div id="bars" class="bars" role="group" aria-label="Interactive audio waveform scrubber"></div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('components', (root) => {
+    const heights = [28,44,62,38,76,90,54,48,82,96,70,52,64,88,100,72,58,42,68,84,60,46,74,56,36,48,32,24];
+    const barsEl = root.getElementById('bars');
+    const timeEl = root.getElementById('time');
+    let active = 13;
+    function render() {
+      barsEl.innerHTML = '';
+      heights.forEach((h, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bar' + (i < active ? ' is-on' : '') + (i === active ? ' is-head' : '');
+        b.style.height = h + '%';
+        b.setAttribute('aria-label', 'Jump to segment ' + (i + 1));
+        b.addEventListener('click', () => {
+          active = i;
+          const sec = Math.round((i / (heights.length - 1)) * 222);
+          const m = String(Math.floor(sec / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          timeEl.textContent = m + ':' + s + ' / 03:42';
+          render();
+        });
+        barsEl.append(b);
+      });
+    }
+    render();
+  });
+</script>
+
+<template id="application" data-name="Application · tour pass & vinyl pre-order card" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-paper); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .ticket {
+      border: 2px solid var(--taste-ink);
+      margin: 22px;
+      background: var(--taste-ground);
+      display: grid;
+      grid-template-columns: 1fr 170px;
+    }
+    .left { padding: 20px; border-right: 2px dashed var(--taste-ink); display: flex; flex-direction: column; gap: 14px; }
+    .right { padding: 18px 16px; background: var(--taste-paper); display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; }
+    .kicker { font-family: var(--taste-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+    .title { font-family: var(--taste-display); font-size: 28px; line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase; }
+    .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ed {
+      border: 2px solid var(--taste-ink);
+      background: transparent;
+      color: var(--taste-ink);
+      padding: 8px 10px;
+      font-family: var(--taste-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ed[aria-pressed="true"] { background: var(--taste-ink); color: var(--taste-ground); }
+    .cta {
+      border: 2px solid var(--taste-ink);
+      background: var(--taste-ink);
+      color: var(--taste-ground);
+      font-family: var(--taste-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .cta:hover { background: var(--taste-accent); color: #fff; border-color: var(--taste-accent); }
+    .stub-num { font-family: var(--taste-display); font-size: 30px; line-height: 1; }
+  </style>
+  <div class="ticket">
+    <div class="left">
+      <div class="kicker"><span>TAIPEI LISTENING ROOM</span><span>DEC 2026</span></div>
+      <div class="title">STUDIO 04<br>RELEASE NIGHT</div>
+      <div class="editions" role="group" aria-label="Vinyl edition">
+        <button type="button" class="ed" data-price="$38" aria-pressed="true">180G ORANGE<br><strong>$38</strong></button>
+        <button type="button" class="ed" data-price="$64" aria-pressed="false">SIGNED + PASS<br><strong>$64</strong></button>
+      </div>
+      <button id="reserve" type="button" class="cta">Reserve · $38</button>
+    </div>
+    <div class="right">
+      <div class="kicker"><span>ADMIT ONE</span><span>#041</span></div>
+      <div class="stub-num">ROW<br>A-04</div>
+      <svg viewBox="0 0 130 38" style="width:100%;height:38px;display:block;" role="img" aria-label="Ticket barcode">
+        <g fill="#0c0b0a">
+          <rect x="0" y="0" width="4" height="38"/><rect x="7" y="0" width="2" height="38"/><rect x="12" y="0" width="6" height="38"/>
+          <rect x="22" y="0" width="2" height="38"/><rect x="27" y="0" width="5" height="38"/><rect x="35" y="0" width="2" height="38"/>
+          <rect x="41" y="0" width="7" height="38"/><rect x="52" y="0" width="3" height="38"/><rect x="58" y="0" width="2" height="38"/>
+          <rect x="64" y="0" width="6" height="38"/><rect x="74" y="0" width="2" height="38"/><rect x="80" y="0" width="5" height="38"/>
+          <rect x="89" y="0" width="3" height="38"/><rect x="96" y="0" width="6" height="38"/><rect x="106" y="0" width="2" height="38"/>
+          <rect x="112" y="0" width="5" height="38"/><rect x="121" y="0" width="3" height="38"/><rect x="127" y="0" width="3" height="38"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const eds = [...root.querySelectorAll('.ed')];
+    const cta = root.getElementById('reserve');
+    let price = '$38';
+    eds.forEach((b) => {
+      b.addEventListener('click', () => {
+        eds.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        price = b.dataset.price;
+        cta.textContent = 'Reserve · ' + price;
+      });
+    });
+    cta.addEventListener('click', () => {
+      cta.textContent = cta.textContent.startsWith('Reserved') ? 'Reserve · ' + price : 'Reserved (' + price + ') ✓';
+    });
+  });
+</script>
+</body>
+</html>
