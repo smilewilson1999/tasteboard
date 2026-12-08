@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titanium Hardware — Tasteboard</title>
+<meta name="description" content="Flagship hardware launch design language on a zoomable, review-ready spatial canvas for artifact.cafe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #e8e8ed;
+    --canvas-ink: #6e6e73;
+    --canvas-ink-strong: #1d1d1f;
+    --canvas-panel: rgba(255, 255, 255, 0.92);
+    --canvas-line: rgba(0, 0, 0, 0.1);
+  }
+  :root {
+    --taste-ground: #fbfbfd;
+    --taste-dark: #000000;
+    --taste-surface: #f5f5f7;
+    --taste-ink: #1d1d1f;
+    --taste-ink-soft: #6e6e73;
+    --taste-accent: #0071e3;
+    --taste-accent-hover: #0077ed;
+    --taste-titanium: #c7c1b8;
+    --taste-line: rgba(0, 0, 0, 0.08);
+    --taste-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --taste-radius-pill: 999px;
+    --taste-radius-card: 24px;
+    --taste-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · TITANIUM HARDWARE
+Source:   Flagship titanium hardware launch site → spatial design board · captured 2026-12-08
+Feels:    Surgical, luminous, monumental; alternating obsidian #000000 and porcelain #fbfbfd bands, tight display type, anodized metal reflections, full-pill CTAs.
+Rules:    - Porcelain ground #fbfbfd + pure obsidian #000000 hero bands; ink #1d1d1f / #6e6e73; electric blue #0071e3 strictly for primary actions
+          - Display type 56/60 weight 600 at -0.035em tracking; body 17/25 weight 400 at -0.015em
+          - Full-pill (999px) buttons and segmented switches; large 24px radius on feature bento cards
+          - Product surfaces rely on brushed metallic linear gradients and 1px specular glass rims, never flat grey boxes
+          - Motion 400ms cubic-bezier(0.28,0.11,0.32,1); smooth opacity + subtle 10px rise, never bounce
+Swaps:    SF Pro Display → Inter (open license Google Fonts)
+Avoid:    Sharp 0px corners, heavy drop shadows, multiple competing accents, uppercase body text
+-->
+
+<template id="signature" data-name="Signature · obsidian hero & drawn titanium duo" data-w="780">
+  <style>
+    :host { display: block; background: #000; color: #f5f5f7; font-family: var(--taste-sans); }
+    .hero {
+      padding: 40px 36px 0;
+      text-align: center;
+      background:
+        radial-gradient(560px 260px at 50% 95%, rgba(199, 193, 184, 0.24), transparent 72%),
+        linear-gradient(180deg, #000000 0%, #0b0b0d 100%);
+      overflow: hidden;
+    }
+    .kicker { font-size: 13px; font-weight: 500; color: #c7c1b8; letter-spacing: 0.02em; margin-bottom: 8px; }
+    h1 {
+      margin: 0;
+      font-size: 54px;
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 30%, #a8a29a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub { margin: 12px auto 22px; font-size: 17px; color: #a1a1a6; max-width: 44ch; letter-spacing: -0.01em; }
+    .ctas { display: inline-flex; gap: 12px; margin-bottom: 30px; }
+    .pill {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font: 500 14px/1 var(--taste-sans);
+      cursor: pointer;
+    }
+    .pill-blue { background: var(--taste-accent); color: #fff; }
+    .pill-ghost { background: transparent; color: #2997ff; border: 1px solid rgba(41, 151, 255, 0.5); }
+    .devices {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      height: 220px;
+    }
+    .phone {
+      width: 196px;
+      height: 240px;
+      border-radius: 34px 34px 0 0;
+      padding: 8px 8px 0;
+      background: linear-gradient(135deg, #e2ddd5 0%, #8f8980 42%, #d5cfc6 75%, #5c5751 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 -10px 40px rgba(0,0,0,0.65);
+      transform: translateY(20px);
+    }
+    .phone-dark {
+      width: 214px;
+      height: 262px;
+      background: linear-gradient(135deg, #525359 0%, #1c1d21 45%, #3d3e45 78%, #101012 100%);
+      transform: translateY(20px);
+    }
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px 26px 0 0;
+      background:
+        radial-gradient(140px 160px at 30% 25%, rgba(0, 113, 227, 0.55), transparent 65%),
+        radial-gradient(150px 140px at 78% 60%, rgba(199, 193, 184, 0.42), transparent 68%),
+        #070709;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+    .island { width: 58px; height: 15px; border-radius: 999px; background: #000; margin-bottom: 24px; }
+    .clock { font-size: 38px; font-weight: 600; letter-spacing: -0.04em; color: rgba(255,255,255,0.92); line-height: 1; }
+    .date { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+  </style>
+  <div class="hero">
+    <div class="kicker">Aero Duo Pro</div>
+    <h1>Forged in Titanium.</h1>
+    <p class="sub">Aerospace-grade brushed alloy with a dual optical glass display.</p>
+    <div class="ctas">
+      <button type="button" class="pill pill-blue">Pre-order</button>
+      <button type="button" class="pill pill-ghost">Compare finishes</button>
+    </div>
+    <div class="devices" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="clock">9:41</div>
+          <div class="date">Tuesday, Dec 8</div>
+        </div>
+      </div>
+      <div class="phone phone-dark">
+        <div class="screen" style="background:radial-gradient(160px 160px at 65% 30%,rgba(232,165,112,0.5),transparent 65%),radial-gradient(140px 140px at 25% 75%,rgba(94,106,210,0.45),transparent 65%),#060608;">
+          <div class="island"></div>
+          <div class="clock">9:41</div>
+          <div class="date">ProMotion 120Hz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="palette" data-name="Palette · porcelain, obsidian & hardware blue" data-w="620">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; }
+    .strip { display: flex; height: 108px; border-radius: 16px; overflow: hidden; border: 1px solid var(--taste-line); }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; font-size: 12px; }
+    .dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--taste-line); margin-bottom: 6px; }
+    .hex { font-weight: 600; color: var(--taste-ink); }
+    .role { color: var(--taste-ink-soft); margin-top: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:54;background:#fbfbfd"></div>
+      <div style="flex:28;background:#000000"></div>
+      <div style="flex:12;background:linear-gradient(135deg,#dfd9d0,#9b948b)"></div>
+      <div style="flex:6;background:#0071e3"></div>
+    </div>
+    <div class="keys">
+      <div><div class="dot" style="background:#fbfbfd"></div><div class="hex">#fbfbfd</div><div class="role">porcelain · 54%</div></div>
+      <div><div class="dot" style="background:#000000"></div><div class="hex">#000000</div><div class="role">obsidian · 28%</div></div>
+      <div><div class="dot" style="background:linear-gradient(135deg,#dfd9d0,#8f8980)"></div><div class="hex">#c7c1b8</div><div class="role">titanium · 12%</div></div>
+      <div><div class="dot" style="background:#0071e3"></div><div class="hex">#0071e3</div><div class="role">primary CTA · 6%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="finishes" data-name="Materials · brushed anodized titanium swatches" data-w="580">
+  <style>
+    :host { display: block; background: #000; color: #f5f5f7; font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .finish {
+      height: 112px;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .f-nat { background: linear-gradient(145deg, #e2dcd4 0%, #9b958c 55%, #cfc9c0 100%); color: #1d1d1f; }
+    .f-des { background: linear-gradient(145deg, #d8beaa 0%, #93735c 55%, #c5a68e 100%); color: #1d1d1f; }
+    .f-blk { background: linear-gradient(145deg, #4b4c52 0%, #1a1b1f 55%, #34353b 100%); color: #f5f5f7; }
+    .f-wht { background: linear-gradient(145deg, #ffffff 0%, #d9d9de 55%, #f5f5f7 100%); color: #1d1d1f; }
+    .note { font-size: 12px; color: #a1a1a6; }
+  </style>
+  <div class="wrap">
+    <div class="grid">
+      <div class="finish f-nat">Natural</div>
+      <div class="finish f-des">Desert</div>
+      <div class="finish f-blk">Obsidian</div>
+      <div class="finish f-wht">Porcelain</div>
+    </div>
+    <div class="note">Directional brushed gradients + 1px top specular inset — never flat color dots.</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · monumental display to spec footnote" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; }
+    .row { padding: 14px 0; border-top: 1px solid var(--taste-line); }
+    .row:first-child { border-top: none; padding-top: 0; }
+    .meta { font-size: 12px; color: var(--taste-ink-soft); margin-bottom: 4px; }
+  </style>
+  <div class="wrap">
+    <div class="row">
+      <div class="meta">display · 600 · 48/52 · -0.035em</div>
+      <div style="font-size:48px;line-height:52px;font-weight:600;letter-spacing:-0.035em;">Light. Strong. Pro.</div>
+    </div>
+    <div class="row">
+      <div class="meta">subhead · 600 · 24/28 · -0.02em</div>
+      <div style="font-size:24px;line-height:28px;font-weight:600;letter-spacing:-0.02em;">A19 Silicon. Built for on-device intelligence.</div>
+    </div>
+    <div class="row">
+      <div class="meta">body · 400 · 16/24 · -0.012em</div>
+      <div style="font-size:16px;line-height:24px;color:var(--taste-ink-soft);letter-spacing:-0.012em;">Precision-milled Grade 5 titanium delivers the highest strength-to-weight ratio of any enclosure we have shipped.</div>
+    </div>
+  </div>
+</template>
+
+<template id="components" data-name="Components · pill CTAs & finish selector" data-w="580">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font: 500 14px/1 var(--taste-sans);
+      cursor: pointer;
+      transition: background 240ms var(--taste-ease), transform 240ms var(--taste-ease);
+    }
+    .btn-primary { background: var(--taste-accent); color: #fff; }
+    .btn-primary:hover { background: var(--taste-accent-hover); }
+    .btn-outline { background: transparent; color: var(--taste-accent); border: 1px solid var(--taste-accent); }
+    .btn-outline:hover { background: var(--taste-accent); color: #fff; }
+    .seg { display: inline-flex; background: rgba(0,0,0,0.06); padding: 4px; border-radius: 999px; gap: 2px; }
+    .seg button {
+      border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
+      font: 500 13px/1 var(--taste-sans); color: var(--taste-ink-soft); cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--taste-ink); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  </style>
+  <div class="wrap">
+    <div class="row">
+      <button type="button" class="btn btn-primary">Buy now</button>
+      <button type="button" class="btn btn-outline">Learn more</button>
+      <a href="#compare" style="color:var(--taste-accent);font-size:14px;font-weight:500;text-decoration:none;margin-left:4px;">Compare models &rsaquo;</a>
+    </div>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Storage tier">
+        <button type="button" aria-pressed="true">256GB</button>
+        <button type="button" aria-pressed="false">512GB</button>
+        <button type="button" aria-pressed="false">1TB</button>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('components', (root) => {
+    const btns = [...root.querySelectorAll('.seg button')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+    }));
+  });
+</script>
+
+<template id="application" data-name="Application · interactive trade-in configurator" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .card { margin: 22px; padding: 24px; background: var(--taste-surface); border-radius: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .title { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+    .price { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .opt {
+      border: 1px solid rgba(0,0,0,0.12);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--taste-sans);
+    }
+    .opt[aria-pressed="true"] { border: 2px solid var(--taste-accent); }
+    .opt strong { display: block; font-size: 14px; font-weight: 600; color: var(--taste-ink); }
+    .opt span { font-size: 12px; color: var(--taste-ink-soft); }
+    .foot { display: flex; justify-content: space-between; align-items: center; }
+    .cta { border: none; border-radius: 999px; background: var(--taste-accent); color: #fff; padding: 10px 22px; font: 500 14px/1 var(--taste-sans); cursor: pointer; }
+  </style>
+  <div class="card">
+    <div class="top">
+      <div class="title">Configure Aero Duo Pro</div>
+      <div id="total" class="price">$999</div>
+    </div>
+    <div class="opts" role="group" aria-label="Capacity">
+      <button type="button" class="opt" data-price="$999" aria-pressed="true"><strong>256GB</strong><span>$41.62/mo</span></button>
+      <button type="button" class="opt" data-price="$1,199" aria-pressed="false"><strong>512GB</strong><span>$49.95/mo</span></button>
+      <button type="button" class="opt" data-price="$1,399" aria-pressed="false"><strong>1TB</strong><span>$58.29/mo</span></button>
+    </div>
+    <div class="foot">
+      <span style="font-size:13px;color:var(--taste-ink-soft)">Free engraving · Delivers tomorrow</span>
+      <button id="bag" type="button" class="cta">Add to Bag</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const opts = [...root.querySelectorAll('.opt')];
+    const total = root.getElementById('total');
+    const bag = root.getElementById('bag');
+    opts.forEach((o) => o.addEventListener('click', () => {
+      opts.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      o.setAttribute('aria-pressed', 'true');
+      total.textContent = o.dataset.price;
+    }));
+    bag.addEventListener('click', () => {
+      bag.textContent = bag.textContent === 'Added ✓' ? 'Add to Bag' : 'Added ✓';
+    });
+  });
+</script>
+</body>
+</html>
