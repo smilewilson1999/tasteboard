@@ -10,7 +10,7 @@
 
 [瀏覽 64 種風格互動展覽牆 →](https://artifact.cafe/a/tasteboard-64-interactive-gallery-index-3lyrwz)
 
-[English](./README.md) · **繁體中文** · [日本語](./README.ja.md)
+[English](./README.md) · **繁中** · [简中](./README.zh-CN.md) · [日本語](./README.ja.md)
 
 </div>
 

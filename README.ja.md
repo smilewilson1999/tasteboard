@@ -10,7 +10,7 @@
 
 [64スタイルのインタラクティブ・ギャラリーを見る →](https://artifact.cafe/a/tasteboard-64-interactive-gallery-index-3lyrwz)
 
-[English](./README.md) · [繁體中文](./README.zh-TW.md) · **日本語**
+[English](./README.md) · [繁中](./README.zh-TW.md) · [简中](./README.zh-CN.md) · **日本語**
 
 </div>
 
